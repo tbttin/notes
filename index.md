@@ -1,7 +1,7 @@
 # Markdowns
 
 What is Markdown? A lightweight markup language that easy to write and
-read, optionally convert to other formats.
+read, **optionally** convert to other formats.
 
 - [John Gruber's Markdown](markdowns/john-grubers-markdown.md)
 
@@ -162,16 +162,16 @@ control operators `|` or `|&`.
 
 ## Searching inside a manpage
 
-### `less` as pager
+- `less` as pager:
 
-- `less --version` to see what regex library is used.
+  + `less --version` to see what regex library is used.
 
-  `ldd "$(which less)"`
+  + `ldd "$(which less)"`
 
-  `./configure --with-regex=?` (it's
-  [`PCRE2`](https://www.pcre.org/current/doc/html/pcre2syntax.html) in
-  Arch Linux
-  [PKGBUILD](https://gitlab.archlinux.org/archlinux/packaging/packages/less/-/blob/main/PKGBUILD))
+  + `./configure --with-regex=?` (it's
+    [`PCRE2`](https://www.pcre.org/current/doc/html/pcre2syntax.html) in
+    Arch Linux
+    [PKGBUILD](https://gitlab.archlinux.org/archlinux/packaging/packages/less/-/blob/main/PKGBUILD))
 
 ## Manpage sections
 
@@ -179,21 +179,19 @@ control operators `|` or `|&`.
 
 - `man -k intro`
 
-- `man man`
+- `man(1)/^DESCRIPTION`
 
 - `printf(1p)`: _p_ mean POSIX manpages.
 
-### On some systems
+- On some systems some of the following sections are available:
 
-Some of the following sections are available:
+  + `0` C library header files
 
-- `0` C library header files
+  + `9` Kernel routines
 
-- `9` Kernel routines
+  + `n` Tcl/Tk keywords
 
-- `n` Tcl/Tk keywords
-
-- `x` The X Window System
+  + `x` The X Window System
 
 # systemd
 
@@ -255,7 +253,7 @@ Some of the following sections are available:
 
 ## Targets
 
-- [Network online](https://systemd.io/NETWORK_ONLINE/).
+- [Network targets](https://systemd.io/NETWORK_ONLINE/).
 
   Network targets do *NOT* need `Requires` or `Wants`.
 
@@ -425,11 +423,11 @@ X server <=> X window manager <=> Clients
     |
 User hardware input
 
-## Articles
+- Articles:
 
-- [Window system](https://en.wikipedia.org/wiki/Windowing_system).
+  + [Window system](https://en.wikipedia.org/wiki/Windowing_system).
 
-- [X window system](https://en.wikipedia.org/wiki/X_Window_System)
+  + [X window system](https://en.wikipedia.org/wiki/X_Window_System).
 
 ## Window manager
 
@@ -465,7 +463,7 @@ Mode_switch [suck](https://unix.stackexchange.com/a/55154)
 
 # Note taking
 
-## Some note picked up when reading wiki.vim docs
+## Some note picked up when reading `wiki.vim` docs
 
 - Fast workflow.
 
