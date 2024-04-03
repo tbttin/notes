@@ -42,12 +42,15 @@ read, **optionally** convert to other formats.
 
 - [Favourite tips and tricks](vims/favourite-tips-and-tricks.md)
 
-- TODO: Syntax highlighting
+- TODO:
 
-  + There are so many syntax for markdown, vim markdown syntax highlight
-    suck.
+  + Syntax highlighting:
 
-  + Markdown codelock highlighting? Eh?
+    * There are so many markdown syntax, vim markdown highlight suck.
+
+    * Markdown codelock highlighting? Eh?
+
+  + Snippets.
 
 # Git
 
@@ -71,6 +74,10 @@ option/thing *every day*).
     ```
 
 GNU Bash manual.
+
+## Parameter expansion
+
+- Some tricks: `cp /long/freaking/path/filename{,.back}`
 
 ## Pipelines
 
@@ -416,6 +423,36 @@ It varies depend on *Unix*-style and computer architecture.
 
   - `emergency.target`: emergency run level.
 
+# C
+
+## Compound literals
+
+```c
+char* p = (char[]){"this is a string"};
+p[0] = 'c'; /* ok */
+```
+
+## `switch` statement
+
+```c
+switch (expr)
+{
+  int i = 4; // not a VLA; OK to declare here
+  f(i); // never called
+  // int a[i]; // error: VLA cannot be declared here
+  case 0:
+    i = 17;
+  default:
+    int a[i]; // OK to declare VLA here
+    printf("%d\n", i); // prints 17 if expr == 0, prints indeterminate value otherwise
+}
+```
+From [cppreference](https://en.cppreference.com/w/c/language/switch).
+
+If declare variables in `case` statments, use `{}` to create a scope
+(auto storage duration).
+
+
 # X Window System
 
 X server <=> X window manager <=> Clients
@@ -429,21 +466,55 @@ User hardware input
 
   + [X window system](https://en.wikipedia.org/wiki/X_Window_System).
 
-## Window manager
+## Xlib
 
-- Position
+- Docs: [`Xlib` - C Language X
+  Interface](https://x.z-yx.cc/libX11/libX11) from X docs.
 
-- Appearance
+  [`Xlib` - C Language X Interface
+  Notes](X/xlib-c-language-x-interface.md).
 
-- Move, resize
+- TODO:
 
-- Handle keystrokes
+  + `/usr/include/X11/Xlib.h`
 
-### Xlib
+  + How about multi-screen? How Xlib handles that?
 
-- [Xlib - C Language X Interface](https://x.z-yx.cc/libX11/libX11) from X docs.
+### Graphics Contexts
 
-- [Xlib - C Language X Interface Notes](X/xlib-c-language-x-interface.md) from me.
+- `GC` is just a tool/options to setup a drawing.
+
+### Pixmaps
+
+- A `Drawable` (same as `Window`), redraw a window.
+
+### Window manager
+
+- Duties:
+
+  + Position.
+
+  + Appearance: border, title, (taskbar), etc.
+
+  + Move, resize.
+
+  + Control of input to windows.
+
+  + Application launcher.
+
+- `bitmap` (bit matrix of pixels) one bit per pixel (black and white).
+  The bits are sometimes called _planes_.
+
+  `pixmap` (multi-bitmap, depth `d`) used for images multiple bits per
+  pixel (multi colors).
+
+  An 8-bit per pixel RGB image has 3 channels (R, G, B) can have 256
+  possible values for each channel, which mean over 16m possible color
+  values.
+
+  Remind: `unsigned long` has about 32 or 64 bits.
+
+- Substructure redirection, register `SubstructureRedirectMask`.
 
 ## X keyboard
 
@@ -530,4 +601,6 @@ Mode_switch [suck](https://unix.stackexchange.com/a/55154)
 - How to mark what you already know or do not know??
 
 - Recall method?
+
+- Split some?
 
