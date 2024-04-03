@@ -77,10 +77,9 @@
 
 - Search *inside* visual area: `/\%Vfoo.*bar\%V`.
 
-- (`,`) comma vs. (`;`) semi-colon:
+- `,` comma vs. `;` semi-colon:
 
-  + `4,/this line/` from line 4 till match "this line" after the cursor
-    line.
+  + `4,/this/` from line 4 till line match "this" after the cursor line.
 
   + `5;/that line/` from line 5 till match "that line" after line 5.
 
@@ -104,11 +103,11 @@
 
 # Command-line commands
 
-- *Fact*: 'command-line command' = 'ex commands' = 'colon commands'
+- *Fact*: 'command-line command' = 'ex commands' = 'colon commands'.
 
 - Helps: `:h cmdline<CTRL-D`, `filename-modifiers`.
 
-- `:se[t] opt[?!&<]` (for `opt<` see `undo_ftplugin`)
+- `:se[t] opt[?!&<]` (for `opt<` see `undo_ftplugin`).
 
   + Auto-completion: `:se opt=<Tab>` (some will do).
 
@@ -142,6 +141,8 @@
   Same as the `filter` operator: `!!external-command` (not `:!!`).
 
 - Change existing text to table with `:!column -t`.
+
+  Table editing: `virtualedit`.
 
 - Redirect ex command output:
 
@@ -222,7 +223,7 @@
   + `gp` and `gP` paste and leave the cursor at the *end* of the pasted
     text (lines version).
 
-  + `[` and `]` markers, when paste words to the end of the line.
+  + `[` and `]` last yanked/pasted markers.
 
 - `{count}:` = range (`N:`): is translated into `:.,.+(count - 1)`.
 
@@ -230,6 +231,9 @@
 
   `qM@mq`\
   `@m`
+
+- `ga`: print the ASCII value of the character under the cursor in decimal,
+  hexadecimal and octal. See also the Unicode versions `g8`; `g?`.
 
 ## Jumpings
 
@@ -249,21 +253,12 @@
 
 - `g_`: to the last non-blank character of the line.
 
-- `ga`: print the ASCII value of the character under the cursor in decimal,
-  hexadecimal and octal. See also the Unicode versions `g8`; `g?`.
-
 - `changelist`:
 
   + `[count]g;` and `[count]g,` jump backward/forward in the changelist.
 
   + `gi`: enter insert mode in last insert location, jump around and
     "gi`-boom"!
-
-- `'[` or ```[`` To the first character of the previously changed or
-  yanked text.
-
-  `']` or ```]`` To the last character of the previously changed or
-  yanked text.
 
 # Windowing
 
@@ -333,15 +328,15 @@
   `buffer-list`: every file you open in vim (unless it was deleted
   with `:bdel` or `:bwipe`).
 
-- Exit with a non-zero exit code: `:cq[uit]`
+- Exit with a non-zero exit code: `:cq[uit]`.
 
 ## Uncensored
 
 - `[m`, `[M`: jump to next method.
 
-  `[[`, `]]`
+  `[[`, `]]`.
 
-- `:sf[ind]` and `:vert[ical] sf[ind]`, maybe `:tabf[ind]`
+- `:sf[ind]` and `:vert[ical] sf[ind]`, maybe `:tabf[ind]`.
 
 - `:_##` mean all files in arglist.
 
@@ -352,7 +347,7 @@
   :cfdo %s/TODO/DONE/g | update
   ```
 
-  `:cdo s/TODO/DONE/g | update` vs. `:cfdo %s/TODO/DONE/g | update`
+  `:cdo s/TODO/DONE/g | update` vs. `:cfdo %s/TODO/DONE/g | update`.
 
   + The first one update buffer multiple time.
 
