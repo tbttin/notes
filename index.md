@@ -455,10 +455,10 @@ If declare variables in `case` statments, use `{}` to create a scope
 
 # X Window System
 
-X server <=> X window manager <=> Clients
-    ^
+  Client
     |
-User hardware input
+    v
+X server <====> X window manager
 
 - Articles:
 
@@ -473,6 +473,9 @@ User hardware input
 
   [`Xlib` - C Language X Interface
   Notes](X/xlib-c-language-x-interface.md).
+
+- Books: [Volume One: Xlib Programming Manual, Rel. 5, 3rd
+  edition](X/volume-one-xlib-programming-manual.md).
 
 - TODO:
 
