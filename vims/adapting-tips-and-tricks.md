@@ -235,7 +235,7 @@
 - `ga`: print the ASCII value of the character under the cursor in decimal,
   hexadecimal and octal. See also the Unicode versions `g8`; `g?`.
 
-## Jumpings
+## Jumping
 
 - Just recall, `wrap`ed long line:
 
@@ -259,6 +259,8 @@
 
   + `gi`: enter insert mode in last insert location, jump around and
     "gi`-boom"!
+
+- `]s`: jump to next misspelled word.
 
 # Windowing
 
