@@ -458,7 +458,7 @@ If declare variables in `case` statments, use `{}` to create a scope
   Client
     |
     v
-X server <====> X window manager
+X Server <====> X Window Manager
 
 - Articles:
 
