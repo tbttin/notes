@@ -462,20 +462,34 @@ X Server <====> X Window Manager
 
 - Articles:
 
-  + [Window system](https://en.wikipedia.org/wiki/Windowing_system).
+  + [Window System](https://en.wikipedia.org/wiki/Windowing_system).
 
-  + [X window system](https://en.wikipedia.org/wiki/X_Window_System).
+  + [X Window System](https://en.wikipedia.org/wiki/X_Window_System).
+
+  + [The New X Developer's Guide](https://www.x.org/wiki/guide).
+
+- Inter Process Communication mechanisms:
+
+  + Pipes
+
+  + Sockets
+
+  + Shared memory
 
 ## Xlib
 
-- Docs: [`Xlib` - C Language X
-  Interface](https://x.z-yx.cc/libX11/libX11) from X docs.
+- Docs:
 
-  [`Xlib` - C Language X Interface
-  Notes](X/xlib-c-language-x-interface.md).
+  + [Xlib - C Language X Interface](https://x.z-yx.cc/libX11/libX11)
+    from X docs.
 
-- Books: [Volume One: Xlib Programming Manual, Rel. 5, 3rd
-  edition](X/volume-one-xlib-programming-manual.md).
+  + [Xlib - C Language X Interface
+    Notes](X/xlib-c-language-x-interface.md).
+
+- Definitive books:
+
+  + [Volume One: Xlib Programming Manual, Rel. 5, 3rd
+    edition](X/volume-one-xlib-programming-manual.md).
 
 - TODO:
 
@@ -490,6 +504,22 @@ X Server <====> X Window Manager
 ### Pixmaps
 
 - A `Drawable` (same as `Window`), redraw a window.
+
+- Can be copy to a window automatically by setting it as the window's
+  background.
+
+### XIDs
+
+- The clients pick an unused ID in it's range.
+
+### Atoms
+
+- To reduce retransmission of common strings.
+
+### Grabs
+
+- To have a hotkey that goes to a certain application regardless of
+  which application currently has the input focus.
 
 ### Window manager
 
