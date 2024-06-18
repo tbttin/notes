@@ -45,6 +45,8 @@
 
 # Searching
 
+- `*` but `g*` is useful also.
+
 - Search non-ASCII characters: `/\v[^\d0-\d127]`. See `/\*`.
 
 - Operator + search motion: `d/regex/[e]` (`:h {motion}`). Combine with:
@@ -165,6 +167,8 @@
   `:co[py] {address}`\
   `:t {address} " Same as :copy`\
   `:m[ove] {address}`
+
+- Pasting a lot of text: `:r !cat<paste>C-d`
 
 ## Buffers
 
