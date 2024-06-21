@@ -1,4 +1,1276 @@
+# Reading Notes
+
+## Table of Contents
+
+XLIB Programming Manual, Rel. 5
+
+### Preface
+
+#### About This Manual
+
+#### Summary of Contents
+
+#### How to Use This Manual
+
+#### Getting the Example Programs
+
+##### FTP
+
+##### FTPMAIL
+
+##### BITFTP
+
+##### UUCP
+
+#### Compiling the Example Programs
+
+#### Assumptions
+
+#### Font Conventions Used in This Manual
+
 #### Related Documents
+
+#### How to Contact Us
+
+#### Bulk Sales Information
+
+#### Acknowledgements
+
+### Introduction
+
+#### Versions of X
+
+#### X Window System Concepts
+
+##### Displays and Screens
+
+##### The Server-Client Model
+
+##### Window Management
+
+##### Events
+
+##### Extensions to X
+
+#### X Window System Software Architecture
+
+#### Overview of Xlib
+
+### X Concepts
+
+#### How Xlib Works
+
+##### The X Protocol
+
+##### Buffering
+
+##### Resources
+
+##### Properties and Atoms
+
+##### The Window Manager
+
+#### What are X Windows?
+
+##### Window Characteristics
+
+##### Window Hierarchy
+
+##### Window Stacking Order
+
+##### Mapping and Visibility
+
+#### Introduction to X Graphics
+
+##### Pixels and Colors
+
+##### Pixels and Planes
+
+##### Pixmaps and Drawables
+
+##### Drawing and the Graphics Context
+
+##### Tiles and Stipples
+
+#### More on Window Characteristics
+
+##### Window Attributes
+
+##### Window Configuration
+
+##### Class: InputOutput and InputOnly Windows
+
+##### Depth and Visual
+
+##### Icons
+
+##### Special Characteristics of the Root Window
+
+#### Introduction to Events
+
+##### What is an Event?
+
+##### Selection and Propagation of Events
+
+##### The Event Queue
+
+##### An Event Structure
+
+##### The Event Loop
+
+#### How to Program with Xlib
+
+##### Designing an X Application
+
+###### Design Requirements
+
+###### The User Interface
+
+##### Writing an X Application
+
+###### Resources and User Customizability
+
+###### Compiling and Linking X Programs
+
+###### Naming Conventions
+
+###### Using Structures, Symbols, and Masks
+
+###### Performance Optimizing
+
+###### ANSI-C and POSIX Portability
+
+##### Debugging an X Application
+
+###### Errors
+
+###### The XErrorEvent Structure
+
+###### Synchronizing Errors
+
+###### Software Interrupts
+
+### Basic Window Program
+
+#### Running the Program
+
+#### The Main of basicwin
+
+##### Include Files and Declarations
+
+##### Connecting to a Server
+
+##### Display Macros
+
+##### Getting Window Information
+
+##### Creating Windows
+
+##### Color Strategy
+
+##### Preparing an Icon Pixmap
+
+##### Communicating with the Window Manager
+
+##### Selecting Desired Event Types
+
+##### Creating Server Resources
+
+##### Window Mapping
+
+##### Flushing the Output Buffer
+
+##### Setting Up an Event-gathering Loop
+
+###### Repainting the Window
+
+##### When Can I Draw?
+
+##### When Will My Drawing Appear?
+
+##### Handling Resizing of the Window
+
+##### Exiting the Program
+
+##### Error Handling
+
+##### Summary
+
+##### Complete Code for basicwin
+
+### Window Attributes
+
+#### Setting Window Attributes
+
+#### The Window Attribute Structures
+
+#### Settable Attributes
+
+##### The Window Background
+
+###### background_pixmap
+
+###### background_pixel
+
+##### The Window Border
+
+###### border_pixmap
+
+###### border_pixel
+
+##### Bit Gravity
+
+##### Window Gravity
+
+##### Backing Store
+
+##### Saving Under
+
+##### Event Handling
+
+##### Substructure Redirect Override
+
+##### Colormap
+
+##### Cursor
+
+##### Default Attributes
+
+#### Information from the XWindowAttributes Structure
+
+### The Graphics Context
+
+#### Creating and Setting a Graphics Context
+
+#### Switching Between Graphics Contexts
+
+#### Controlling Pixel Selection
+
+##### Line Characteristics
+
+###### Line Width
+
+###### Line Style
+
+###### Cap Style
+
+###### Join Style
+
+###### Dash List and Offset
+
+###### Example of Setting Line Characteristics
+
+##### The Font
+
+##### Fill Rule
+
+##### Arc Mode (for Filling)
+
+##### Clip Mask
+
+#### Controlling Coloring and Patterning
+
+##### Drawing in Foreground Only
+
+##### Tiles
+
+##### Stipples
+
+##### Fill Style
+
+##### Drawing in Foreground and Background
+
+###### Tile and Stipple Sizes
+
+#### Controlling Graphics Tricks
+
+##### Logical Function
+
+##### Plane Mask
+
+#### Graphics Exposure
+
+#### Subwindow Mode
+
+#### Sharing GCs Between Clients
+
+#### GCs and Server Efficiency
+
+#### Querying the Graphics Context
+
+#### The Default GC Versus Default Values of a GC
+
+### Drawing Graphics and Text
+
+#### Drawing
+
+##### The Request Size Limit
+
+##### Scaling Graphics
+
+##### Example of Drawing Graphics
+
+##### Filling
+
+##### Creating Bitmaps, Pixmaps, Tiles, and Stipples
+
+##### Copying and Clearing Areas
+
+#### Fonts and Text
+
+##### Character Format
+
+##### Loading Fonts
+
+##### Font Naming
+
+##### Character Metrics
+
+###### The XCharStruct Structure
+
+###### The XFontStruct Structure
+
+##### Positioning of Text
+
+##### Text-drawing Routines
+
+##### The draw_text Routine
+
+##### Vertical Text and Rotated Text
+
+##### Font Properties
+
+##### Setting the Font Path
+
+#### Regions
+
+##### Moving and Resizing Regions
+
+##### Computations with Regions
+
+##### Returning Region Information
+
+#### Images
+
+##### Manipulating Images
+
+##### Examples Using Images
+
+#### Cursors
+
+##### The Standard Cursor Font
+
+##### Creating a Pixmap Cursor
+
+##### Loading and Changing Cursors
+
+### Color
+
+#### Basic Color Terms and Concepts
+
+#### Color Naming and Specification
+
+##### The Server-side Color Name Database
+
+##### Xcms Color Specification
+
+##### The Client-side Color Name Database
+
+##### Hexadecimal Color Specification
+
+#### Differences in Display Hardware
+
+##### Mid-range Color Displays
+
+##### Monochrome and Gray Scale
+
+##### High Performance Color Displays
+
+##### How X Describes Color Support with Visuals
+
+##### Shareability vs. Changeability
+
+#### Allocating Shared Colors
+
+##### The XColor Structure
+
+##### Code to Allocate Read-only Colors
+
+##### Highlighting in Two Colors
+
+##### Choosing Default Colors
+
+#### Allocating Private Colors
+
+##### Allocating Read/Write Colorcells for Dynamic Colors
+
+##### Allocating Read/Write Colorcells for Overlays
+
+##### Using XAllocColorPlanes()
+
+#### Getting Complete Visual Information
+
+##### The XVisualInfo Structure
+
+##### Example of Choosing a Visual
+
+#### The GrayScale Visual
+
+#### Standard Colormaps
+
+##### The Standard Colormap Properties
+
+##### The XStandardColormap Structure
+
+##### The 3/3/2 Standard Colormap
+
+##### Creating and Using a Standard Colormap
+
+##### RGB-to-Pixel Conversion
+
+#### Device-independent Color and Xcms
+
+##### The Fundamentals of Color Representation
+
+##### Screen Characterization and the XDCCC
+
+##### The Xcms Programming Interface
+
+###### Color and Colormap Functions
+
+###### Color Conversion
+
+###### Gamut-querying Functions
+
+#### Creating and Installing Colormaps
+
+##### Functions for Manipulating Colormaps
+
+##### The ColormapNotify Event
+
+##### The Required Colormap List
+
+#### Miscellaneous Color-handling Functions
+
+### Events
+
+#### Overview of Event Handling
+
+#### Event Processing
+
+##### The Event Structures
+
+##### Event Types and XEvent Union
+
+##### Xlib’s Event Queue
+
+##### Writing the Event Loop
+
+##### Printing the Event Type
+
+##### Routines that Get Events
+
+##### Predicate Procedures
+
+#### Selecting Events
+
+##### Correspondence Between Event Masks and Events
+
+##### Propagation of Device Events
+
+###### The Keyboard Focus Window
+
+###### Keyboard and Pointer Grabbing
+
+##### Event Masks
+
+###### KeyPressMask and KeyReleaseMask
+
+###### ButtonPressMask, ButtonReleaseMask, and OwnerGrabButtonMask
+
+###### The Pointer Motion Masks
+
+###### FocusChangeMask
+
+###### EnterWindowMask and LeaveWindowMask
+
+###### KeymapStateMask
+
+###### ExposureMask
+
+###### VisibilityChangeMask
+
+###### ColormapChangeMask
+
+###### PropertyChangeMask
+
+###### StructureNotifyMask and SubstructureNotifyMask
+
+###### SubstructureRedirectMask
+
+###### ResizeRedirectMask
+
+###### Automatically Selected Events
+
+#### Sending Events
+
+#### Where to Find More on Each Event
+
+### The Keyboard and Pointer
+
+#### The Keyboard
+
+##### Simple Keyboard Input
+
+###### Getting a String — A Dialog Box
+
+##### The Keyboard Mappings
+
+###### Keysyms to Strings
+
+###### The Modifier Keys
+
+###### Keycodes to Keysyms
+
+##### Background on Keysyms
+
+###### The Design of Keysyms
+
+###### Conventions for Keysym Meaning
+
+##### Changing the Server-wide Keyboard Mappings
+
+###### Changing the Keycode-to-Keysym Mapping
+
+###### Changing Modifier Mapping
+
+##### Other Keyboard-handling Routines
+
+#### The Pointer
+
+##### Tracking Pointer Motion
+
+###### Getting All Motion Events
+
+###### Using Pointer Motion Hints
+
+###### Motion History
+
+##### Handling Pointer Button Events
+
+##### Changing the Pointer Button Mapping
+
+##### Moving the Pointer
+
+#### Border Crossing and Keyboard Focus Change Events
+
+##### The KeymapNotify Event
+
+#### Grabbing the Keyboard and Pointer
+
+##### Implementing Type-ahead for Information Entry
+
+#### Keyboard Preferences
+
+##### Setting Keyboard Preferences
+
+##### Getting Keyboard Preferences
+
+#### Pointer Preferences
+
+#### X Input Extension
+
+### Internationalization
+
+#### An Overview of Internationalization
+
+##### Internationalization with ANSI-C
+
+##### Text Representation in an Internationalized Application
+
+###### ISO8859-1 and Other Encodings
+
+###### Multi-byte Strings and Wide-character Strings
+
+##### Internationalization Using X
+
+#### Locale Management in X
+
+#### Internationalized Text Output in X
+
+##### Creating and Manipulating Fontsets
+
+##### Querying Fontset Metrics
+
+##### Context Dependencies in Displayed Text
+
+##### Measuring Strings
+
+##### Drawing Internationalized Text
+
+#### String Encoding Changes for Internationalization
+
+#### Internationalized Interclient Communication
+
+#### Localization of Resource Databases
+
+#### Summary: Writing an Internationalized Application
+
+### Internationalized Text Input
+
+#### Issues of Internationalized Text Input
+
+#### Overview of the X Input Method Architecture
+
+##### Input Methods and Input Servers
+
+##### User Interaction with an Input Method
+
+##### The X Input Method
+
+##### The X Input Context
+
+##### Input Context Focus Management
+
+##### Preedit and Status Area Geometry Management
+
+##### Preedit and Status Callbacks
+
+##### Getting Composed Input
+
+##### Filtering Events
+
+##### The Big Picture
+
+#### XIM Programming Interface
+
+#### XIM Functions
+
+##### Opening and Closing an Input Method
+
+##### Querying Input Method Values
+
+#### XIC Functions
+
+##### Choosing an Interaction Style
+
+##### Creating and Destroying Input Contexts
+
+##### Querying and Modifying an XIC
+
+##### Resetting an Input Context
+
+##### Setting Input Context Focus
+
+##### Input Context Utility Functions
+
+#### Input Context Attributes
+
+##### XNInputStyle
+
+##### XNClientWindow
+
+##### XNFocusWindow
+
+##### XNResourceName and XNResourceClass
+
+##### XNGeometryCallback
+
+##### XNFilterEvents
+
+##### XNPreeditAttributes and XNStatusAttributes
+
+###### XNArea
+
+###### XNAreaNeeded
+
+###### XNSpotLocation
+
+###### XNColormap
+
+###### XNStdColormap
+
+###### XNForeground
+
+###### XNBackground
+
+###### XNBackgroundPixmap
+
+###### XNFontSet
+
+###### XNLineSpacing
+
+###### XNCursor
+
+###### Preedit and Status Callbacks
+
+#### Negotiating Preedit and Status Area Geometries
+
+#### Geometry, Preedit, and Status Callbacks
+
+##### The Geometry Callback
+
+##### The PreeditStartCallback and the PreeditEndCallback
+
+##### The PreeditDrawCallback
+
+##### The PreeditCaretCallback
+
+##### The StatusStartCallback and the StatusDoneCallback
+
+##### The StatusDrawCallback
+
+#### Filtering Events
+
+#### Getting Composed Text
+
+#### XIM Programming Checklist
+
+### Interclient Communication
+
+#### Properties and Atoms
+
+#### The Compound Text Encoding
+
+#### Communicating with the Window Manager
+
+##### Standard Properties for Window Manager
+
+###### Application Name – XA_WM_NAME
+
+###### Icon Name - XA_WM_ICON_NAME
+
+###### Window Size Hints - XA_WM_NORMAL_HINTS
+
+###### Additional Window Manager Hints – XA_WM_HINTS
+
+####### Flags Field
+
+####### Input Field and the Keyboard Focus
+
+####### Initial State Field
+
+####### Icon Hints Fields
+
+####### Window Group Field
+
+####### Transient Window Field
+
+###### Application Class Name and Instance Name – XA_WM_CLASS
+
+##### Standard Properties for Session Manager
+
+###### Application Command and Arguments
+
+###### Client Machine
+
+##### Optional Properties for Window and Session Manager
+
+###### Using Created Colormaps - WM_COLORMAP_WINDOWS
+
+###### Window Manager Protocols - WM_PROTOCOLS
+
+####### WM_TAKE_FOCUS
+
+####### WM_SAVE_YOURSELF
+
+####### WM_DELETE_WINDOW
+
+##### Properties Set by the Window Manager
+
+###### XA_WM_ICON_SIZE
+
+###### WM_STATE
+
+##### Text Properties
+
+##### Constraints on Client Actions
+
+###### Changing Application State
+
+###### Reconfiguring the Top-level Window
+
+#### Selections
+
+##### The Selection Mechanism
+
+##### An Example of Selection
+
+##### Acquiring Selection Ownership
+
+##### Responsibilities of the Selection Owner
+
+##### Giving Up Selection Ownership
+
+##### Requesting a Selection
+
+##### Large Data Transfers
+
+##### More on Selection Properties and Types
+
+##### Target Atoms
+
+#### Cut Buffers
+
+### Managing User Preferences
+
+#### Using XGetDefault()
+
+#### Using the Low-level Resource Manager Routines
+
+##### Resource Files and Merging
+
+##### Including Files in a Resource File
+
+##### Resource Properties
+
+##### The Low Level Xrm Routines
+
+#### Standard Geometry
+
+#### Resource Specification and Matching
+
+##### Tight Bindings and Loose Bindings
+
+##### Wildcarding Resource Component Names
+
+##### The -name Option
+
+##### Storage/Access Rules
+
+##### Resource Manager Values and Representation Types
+
+#### Other Resource Manager Routines
+
+##### Putting Resources into the Database
+
+##### Combining the Contents of Databases
+
+##### Enumerating Database Entries
+
+##### Associating a Resource Database with a Display
+
+##### Getting the Locale of a Database
+
+##### Quarks
+
+### A Complete Application
+
+#### Description of basecalc
+
+#### Include Files
+
+#### The Main of basecalc
+
+#### Getting User Preferences
+
+##### User Defaults for basecalc
+
+##### Parsing the Command Line
+
+##### Getting the Databases
+
+##### Getting Options from the Database
+
+#### Printing a Usage Message
+
+#### Initializing the Calculator
+
+#### Making Windows
+
+#### Selecting Events
+
+#### Processing Events
+
+#### Drawing a Pad
+
+#### Routines Not Shown
+
+### Other Programming Techniques
+
+#### Reading and Writing Properties
+
+#### Screen Saver
+
+#### Host Access and Security
+
+##### The Host Access List
+
+##### Enabling and Disabling Access Control
+
+#### Getting the Window Hierarchy
+
+#### Close Down Mode
+
+#### Connection Close Operations
+
+#### Data Management
+
+##### The Context Manager
+
+#### The After Function
+
+#### Coordinate Transformation
+
+#### ANSI-C and POSIX Portability
+
+##### <X11/Xosdefs.h>
+
+##### <X11/Xos.h>
+
+##### <X11/Xfuncs.h>
+
+##### <X11/Xfuncproto.h>
+
+##### Other Symbols
+
+#### Porting Programs to X
+
+#### Programming for Multiple X Releases
+
+#### Using Extensions to X
+
+### Window Management
+
+#### Layout Policy
+
+#### Substructure Redirection
+
+#### Reparenting
+
+##### Shadows
+
+#### Window Save-set
+
+#### Window Manager - Client Communications
+
+##### Reading the Hints
+
+##### Setting Icon Sizes
+
+##### Window Manager Protocols
+
+#### Window Management Functions
+
+#### A Basic Window Manager
+
+##### Operation of the Program
+
+##### Description of the Code of main
+
+##### Window Layering
+
+##### Selecting Input
+
+##### Handling Input
+
+##### Inverting an Area
+
+##### Cursors
+
+##### Grabbing the Pointer
+
+##### Painting the Menu
+
+##### Circulating Windows
+
+##### Raising and Lowering Windows
+
+##### Moving and Resizing Windows
+
+##### The draw_box Routine
+
+##### (De)Iconifying Windows
+
+##### Creating the Icons
+
+##### Getting the Icon Size
+
+##### Updating the Icon List
+
+##### Removing Icons
+
+##### Changing Keyboard Focus
+
+##### Drawing the Focus Frame
+
+##### Executing a Shell Command
+
+### A Specifying Fonts
+
+#### Font Specification
+
+##### Font Naming Conventions
+
+##### Font Name Wildcarding
+
+##### Font Name Aliasing
+
+##### Making the Server Aware of Aliases
+
+##### The fonts.dir Files
+
+#### Font Service
+
+##### Font Server Naming
+
+##### Font Server Configuration
+
+#### Scalable Fonts
+
+##### Finding Scalable Fonts
+
+##### Finding Derived Instances of Scalable Fonts
+
+##### Using Scalable Fonts
+
+### B X10 Compatibility
+
+#### XDraw and XDrawFilled()
+
+#### Association Tables
+
+### C Writing Extensions to X
+
+#### Basic Protocol Support Routines
+
+##### XListExtensions
+
+##### XFreeExtensionList
+
+#### Hooking into Xlib
+
+##### XInitExtension
+
+##### XAddExtension
+
+##### Hooks into the Library
+
+###### XESetCloseDisplay
+
+###### XESetCreateGC
+
+###### XESetCopyGC
+
+###### XESetFreeGC
+
+###### XESetCreateFont
+
+###### XESetFreeFont
+
+##### Defining New Events and Errors
+
+###### XESetWireToEvent
+
+###### _XSetLastRequestRead
+
+###### XESetEventToWire
+
+###### XESetWireToError
+
+###### XESetError
+
+###### XESetErrorString
+
+###### XESetPrintErrorValues
+
+###### XESetFlushGC
+
+##### Hooks onto Xlib Data Structures
+
+###### XEHeadOfExtensionList
+
+###### XAddToExtensionList
+
+###### XFindOnExtensionList
+
+###### XAllocID
+
+#### GC Caching
+
+#### Graphics Batching
+
+#### Writing Extension Stubs
+
+##### Requests, Replies, and Xproto.h
+
+##### Request Format
+
+##### Starting to Write a Stub Routine
+
+##### Locking Data Structures
+
+##### Sending the Protocol Request and Arguments
+
+##### Variable Length Arguments
+
+##### Replies
+
+###### _XRead16
+
+###### _XRead32
+
+###### _XRead16Pad
+
+###### _XReadPad
+
+##### Synchronous Calling
+
+##### Allocating and Deallocating Memory
+
+##### Portability Considerations
+
+##### Deriving the Correct Extension Opcode
+
+### D The basecalc Application
+
+### E Event Reference
+
+#### Meaning of Common Structure Elements
+
+##### ButtonPress,ButtonRelease
+
+##### CirculateNotify
+
+##### CirculateRequest
+
+##### ClientMessage
+
+##### ColormapNotify
+
+##### ConfigureNotify
+
+##### ConfigureRequest
+
+##### CreateNotify
+
+##### DestroyNotify
+
+##### EnterNotify,LeaveNotify
+
+##### Expose
+
+##### FocusIn,FocusOut
+
+##### GraphicsExpose,NoExpose
+
+##### GravityNotify
+
+##### KeymapNotify
+
+##### KeyPress,KeyRelease
+
+##### MapNotify,UnmapNotify
+
+##### MappingNotify
+
+##### MapRequest
+
+##### MotionNotify
+
+##### PropertyNotify
+
+##### ReparentNotify
+
+##### ResizeRequest
+
+##### SelectionClear
+
+##### SelectionNotify
+
+##### SelectionRequest
+
+##### VisibilityNotify
+
+### F The Xmu Library
+
+#### Atom Functions
+
+#### Error Handler Functions
+
+#### System Utility Functions
+
+#### Window Utility Functions
+
+#### Cursor Utility Functions
+
+#### Color Utilities
+
+#### Pixmap Utilities
+
+#### Graphics Functions
+
+#### Selection Functions
+
+#### Character Set Functions
+
+#### Compound Text Functions
+
+#### CloseDisplay Hook Functions
+
+#### Display Queue Functions
+
+#### Standard Colormap Functions
+
+### G Sources of Additional Information
+
+#### Getting the X Software
+
+##### Bug Fixes
+
+###### Notes
+
+###### Fairness
+
+#### Netnews
+
+#### Training, Consulting, and Support
+
+#### The X Consortium
+
+#### Finding Out for Yourself
+
+### H Release Notes
+
+#### Changes from Release 4 to Release 5
+
+##### Internationalization
+
+##### X Color Management System
+
+##### Resource Management
+
+##### Scalable Font Support
+
+#### Miscellaneous Xlib Changes
+
+#### Changes from Release 3 to Release 4
+
+##### New Routines
+
+##### Existing Interface Changes
+
+###### XOpenDisplay()
+
+###### Error Handlers
+
+###### Nonstandard Keysyms
+
+###### XReadBitmapFile()
+
+###### Resource Specification Syntax
+
+###### XrmParseCommand()
+
+###### Keyboard Groups
+
+### Gossary
+
+### References
+
+### Index
+
+## Related Documents
 
 - The C Programming Language by B. W. Kernighan and D. M. Ritchie.
 
@@ -35,6 +1307,11 @@
   + PHIGS Reference Manual
 
   + Quick Reference −− The X Window System in a Nutshell
+
+## Example Search
+
+- Insert unicode character (`Ctrl+Shift+u`), code`2212` to insert Minus
+  Sign character.
 
 # Introduction
 
@@ -88,7 +1365,7 @@
 
 ### Properties and Atoms
 
-- `xprop(1)`
+- `xprop(1)`, `xwininfo(1)`
 
 - A property is a packet of information associated with a window to be
   used to communicate with other clients.
@@ -96,7 +1373,7 @@
 - An atom is an ID of a property. Some atoms a called _predefined
   atom_s (XA\_\*), are defined when the server initializes.
 
-- `XInternAtom(3)`
+- `XInternAtom()`
 
 ### The Window Manager
 
@@ -161,6 +1438,9 @@
 
 - `XMapWindow()` map a window in its **current position** in the
   stacking order.
+
+- Five factors can effect a newly created or aldready mapped window is
+  visible.
 
 - A client must wait for the first `Expose` event before assuming that
   its window has visible and drawing to it.
@@ -275,4 +1555,142 @@
 
 - Events can also be created by a program and sent to the WM and other
   programs.
+
+## How to Program with Xlib
+
+### Writing an X Application
+
+#### Naming Conventions
+
+- User constants and macros should be all caps.
+
+#### Performance Optimizing
+
+- Avoid using functions that require protocol replies (having `Fetch`,
+  `Get`, `Query` in their name) in event loop.
+
+### Debugging an X Application
+
+- Some useful tests.
+
+#### Error
+
+- Three levels of error handling:
+
+  + User implement level error by monitoring the server return status.
+
+  + Protocol error, usually caused by a programming error.
+
+    These errors are sent to `XErrorHandler`.
+
+  + Fatal system error such as crash or network failure.
+
+    These errors are sent to `XIOErrorHandler`.
+
+- User-defined error-handling recommendations: `XGetErrorText()`,
+  `XGetErrorDatabaseText()`
+
+#### Synchronizing Errors
+
+- `XSynchronize()`
+
+# Basic Window Program
+
+## The Main of `basicwin`
+
+### Connecting to a Server
+
+- `$DISPLAY` and `display_name` argument to `XOpenDisplay()` have the
+  same format: `host:server:screen`
+
+  + host: refers to the name of the machine running the server.
+
+  + server: the server number on that machine.
+
+  + screen: the screen number on that server.
+
+### Display Macros
+
+- `Display` structure is intended to be opaque, the Xlib's authors want
+  to retain the option to change the member in the `Display` structure
+  without making existing clients obsolete.
+### Getting Window Information
+
+- `DisplayWidth()` locally (stored in `dpy`, but only for the root
+  window), `XGetGeometry()` remotely.
+
+### Preparing a Icon Pixmap
+
+### Communicating with the Window Manager
+
+- Before mapping, an application must set the standard properties to
+  tell the WM some essential things about the application.
+
+- The standard properties are associated with the top level window.
+
+- `XSetWMProperties()`, `XSiseHints`, `.flags`: `PSize` and `USSize`
+
+- Priority level: user (command line options) > WM > application.
+
+- In R4, `base_width` and `base_height` have been added with `width_inc`
+  `height_inc` (WM should resize in steps instead of single pixels).
+
+  `base_width` and `base_height` take priority over `min_width` and
+  `min_height`, only one of these pairs should be set.
+
+- `win_gravity`, [Xlib center window - Stack
+  Overflow](https://stackoverflow.com/questions/8867715/xlib-center-window)
+
+### Select Desired Event Types
+
+- `XSelectInput()` actually sets the `event_mask` attribute of the
+  window. Same as `XCreateWindow()` last two arguments.
+
+### Create Server Resources
+
+- Server resources: Colormap, Cursor, Font, GC, Pixmap, and Window.
+
+### Setup an Event-gathering Loop
+
+#### Repainting the Window
+
+- Only _contiguous_ `Expose` events can be skipped: there may be an
+  intervening `ConfigureNotify` event in the queue, and responding to an
+  `Expose` event that follow a `ConfigureNotify` too early will result
+  redrawing in the wrong area or not redrawing at the right time.
+
+- On most servers, a user must wait for the server to complete the
+  drawing before he or she can move the pointer or go on to other
+  actions.
+
+- Two approaches to assisting the server to eliminating unnecessary
+  drawing: client's side and server's side.
+
+- There may be a backing store feature on the server.
+
+- How to use region routines?
+
+### When Can I Draw?
+
+- Rule is that no drawing is allowed until the first `Expose` event
+  arrives (Substructure redirection).
+
+### When Will My Drawing Appears?
+
+- The requests are accumulated in the _request buffer_ (queue) until:
+
+  + Any routine that requests information from the X server
+    (`XGetWindowAttributes()`, `XLoadQueryFont()`, `XQueryPointer()`).
+
+  + Certain requests for getting events (`XMaskEvent()`, `XNextEvent()`,
+    `XPending()`, `XWindowEvent()`).
+
+  + `XFlush()`
+
+  + `XSync()`
+
+### Handling Resizing of The Window
+
+- When the window was first mapped, the `ConfigureNotify` event appears
+  on the queue before the first `Expose` event.
 
