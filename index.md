@@ -61,7 +61,7 @@ option/thing *every day*).
 
 - [Manuals](git/manuals.md)
 
-- [Drafts](git/drafts.md)
+- [Notes](git/notes.md)
 
 # Bash
 
@@ -571,7 +571,7 @@ Mode_switch [suck](https://unix.stackexchange.com/a/55154)
 
 # Note taking
 
-## Some note picked up when reading `wiki.vim` docs
+## Note construction tips with markdown and vim
 
 - Fast workflow.
 
@@ -597,7 +597,7 @@ Mode_switch [suck](https://unix.stackexchange.com/a/55154)
 
     * Quickfix lists.
 
-- Use short notes, link between them.
+- Use short notes, link between them?
 
 - Care about note structures? Note subdirectories?
 
@@ -608,7 +608,21 @@ Mode_switch [suck](https://unix.stackexchange.com/a/55154)
 - Note then clean/rinse and link to your knowledge or existed notes or
   internet.
 
-## Workflow
+## How to read and take note?
+
+- Read a section/chapter at once, think, take note from the memory.
+
+- Take really short notes, include links to read more.
+
+- Later condense them as much as possible.
+
+- How to mark what you already know or do not know??
+
+- Recall method?
+
+- Split some?
+
+## Markdown and other formats
 
 - Write markdown in vim.
 
@@ -632,14 +646,4 @@ Mode_switch [suck](https://unix.stackexchange.com/a/55154)
   + Index mode
 
   + Follow links
-
-## How to take note?
-
-- Take really short notes, include links to read more.
-
-- How to mark what you already know or do not know??
-
-- Recall method?
-
-- Split some?
 

@@ -56,9 +56,9 @@
     /usr/bin/bash
   ```
 
-## Bla bla
+## Miscellany
 
-- List tracked files in a bare repository:
+- List all tracked files in a bare repository:
 
   ```bash
   config ls-tree --full-tree --name-only -r HEAD
