@@ -167,6 +167,8 @@ control operators `|` or `|&`.
 
 - `which` show full path of commands.
 
+- `man --where --all`: show all locations.
+
 ## Searching inside a manpage
 
 - `less` as pager:
@@ -491,6 +493,8 @@ X Server <====> X Window Manager
   + [Volume One: Xlib Programming Manual, Rel. 5, 3rd
     edition](X/volume-one-xlib-programming-manual.md).
 
+- By the way, `man XWindowAttributes` also works.
+
 - TODO:
 
   + `/usr/include/X11/Xlib.h`
@@ -586,6 +590,8 @@ Mode_switch [suck](https://unix.stackexchange.com/a/55154)
 
     * Currently, `index.md` and section folding (well organize) is
       enough.
+
+      TODO: It's getting bigger and bigger.
 
     * Search and load results into buffers, search in buffers.
 
