@@ -1,16 +1,19 @@
-PARSER    := /usr/bin/pandoc
-PFLAGS    := \
-             --columns=72 \
-             --variable=colorlinks \
-             --highlight-style=tango
-             # --number-sections
-             # --from=commonmark
-             # --toc
-             # --to=ms
-MAKEFLAGS += \
-             --no-builtin-rules \
-             --no-builtin-variables \
-             --warn-undefined-variables
+PARSER     := /usr/bin/pandoc
+PFLAGS     := \
+              --columns=72 \
+              --variable=colorlinks \
+              --highlight-style=tango \
+	      --pdf-engine=pdfroff
+              # --number-sections
+              # --from=commonmark
+              # --toc
+              # --to=ms
+MAKEFLAGS  += \
+              --no-builtin-rules \
+              --no-builtin-variables \
+              --warn-undefined-variables
+# TODO:
+PDF_READER := /usr/bin/zathura
 
 out_dir     := notes-output
 pdf_dir     := $(out_dir)/pdf
