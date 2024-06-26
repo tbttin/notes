@@ -1549,7 +1549,7 @@ subsystem:
   sub-`make` through the variable `MAKEFLAGS`.
 
   This variable is set up automatically by `make` to contain the flag
-  letters that `make` received. Thus, if you do '`make -ks`' then
+  letters that `make` received. Thus, if you do '`make -ks`' then
   `MAKEFLAGS` gets the value '`ks`'.
 
 - Words in the value of `MAKEFLAGS` that contain '`=`', `make` treats as
@@ -1759,7 +1759,7 @@ string).
   space := $(nullstring) # end of the line
   ```
 
-  The comment '`# end of the line`' is included here just for clarity.
+  The comment '`# end of the line`' is included here just for clarity.
 
 [#Flavors]
 
@@ -2183,7 +2183,7 @@ Variables can get values in several different ways:
   Set a target-specific variable value like this:
 
   ```makefile
-  target … : variable-assignment
+  target   : variable-assignment
   ```
 
 - Multiple `target` values create a target-specific variable value for
@@ -2341,7 +2341,7 @@ Variables can get values in several different ways:
 
   Consequently, tests using `ifdef` return true for all definitions
   except those like `foo =`. To test for an empty value, use
-  `ifeq ($(foo),)`. For example,
+  `ifeq ($(foo),)`. For example,
 
   ```makefile
   bar =
@@ -2380,7 +2380,7 @@ Variables can get values in several different ways:
   marking an archive file up to date:
 
   ```makefile
-  archive.a: …
+  archive.a: ...
   ifneq (,$(findstring t,$(MAKEFLAGS)))
           +touch archive.a
           +ranlib -t archive.a
@@ -2431,7 +2431,7 @@ Variables can get values in several different ways:
   space:= $(empty) $(empty)
   foo:= a b c
   bar:= $(subst $(space),$(comma),$(foo))
-  # bar is now ‘a,b,c’.
+  # bar is now 'a,b,c'.
   ```
 
   Here the `subst` function replaces each space with a comma, through the
@@ -2495,7 +2495,7 @@ Variables can get values in several different ways:
 - The syntax of the `call` function is:
 
   ``` example
-  $(call variable,param,param,…)
+  $(call variable,param,param,...)
   ```
 
   Note that `variable` is the *name* of a variable, not a *reference* to
@@ -2632,7 +2632,7 @@ Variables can get values in several different ways:
 
 - If you have already changed the header file at a time when some files
   do need recompilation, it is too late to do this. Instead, you can use
-  the '`-o file`' flag, which marks a specified file as "old" . This
+  the '`-o file`' flag, which marks a specified file as "old" . This
   means that the file itself will not be remade, and nothing else will
   be remade on its account. Follow this procedure:
 
@@ -2703,7 +2703,7 @@ Variables can get values in several different ways:
   compilations will put their output in the wrong place.
 
   A possible workaround for this problem is to give `OUTPUT_OPTION` the
-  value '`; mv $*.o $@`'.
+  value '`; mv $*.o $@`'.
 
 [#Catalogue-of-Rules]
 

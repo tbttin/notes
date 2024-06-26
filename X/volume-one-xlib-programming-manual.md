@@ -462,7 +462,7 @@ XLIB Programming Manual, Rel. 5
 
 ##### Event Types and XEvent Union
 
-##### Xlib’s Event Queue
+##### Xlib's Event Queue
 
 ##### Writing the Event Loop
 
@@ -522,7 +522,7 @@ XLIB Programming Manual, Rel. 5
 
 ##### Simple Keyboard Input
 
-###### Getting a String — A Dialog Box
+###### Getting a String - A Dialog Box
 
 ##### The Keyboard Mappings
 
@@ -647,7 +647,6 @@ XLIB Programming Manual, Rel. 5
 #### XIM Functions
 
 ##### Opening and Closing an Input Method
-
 ##### Querying Input Method Values
 
 #### XIC Functions
@@ -736,13 +735,13 @@ XLIB Programming Manual, Rel. 5
 
 ##### Standard Properties for Window Manager
 
-###### Application Name – XA_WM_NAME
+###### Application Name - XA_WM_NAME
 
 ###### Icon Name - XA_WM_ICON_NAME
 
 ###### Window Size Hints - XA_WM_NORMAL_HINTS
 
-###### Additional Window Manager Hints – XA_WM_HINTS
+###### Additional Window Manager Hints - XA_WM_HINTS
 
 ####### Flags Field
 
@@ -756,7 +755,7 @@ XLIB Programming Manual, Rel. 5
 
 ####### Transient Window Field
 
-###### Application Class Name and Instance Name – XA_WM_CLASS
+###### Application Class Name and Instance Name - XA_WM_CLASS
 
 ##### Standard Properties for Session Manager
 
@@ -1280,37 +1279,37 @@ XLIB Programming Manual, Rel. 5
 
   + Xt Toolkit Widgets by Ralph Swick and Terry Weissman
 
-  + Xlib−C Language X Interface by Jim Gettys, Ron Newman, and Robert Scheifler
+  + Xlib-C Language X Interface by Jim Gettys, Ron Newman, and Robert Scheifler
 
   + X Window System Protocol, Version 11 by Robert Scheifler
 
 - The following other books on the X Window System are available from O'Reilly and Associates, Inc.:
 
-  + Volume Zero −− X Protocol Reference Manual
+  + Volume Zero -- X Protocol Reference Manual
 
-  + Volume Two −− Xlib Reference Manual
+  + Volume Two -- Xlib Reference Manual
 
-  + Volume Three −− X Window System User's Guide
+  + Volume Three -- X Window System User's Guide
 
-  + Volume Four −− X Toolkit Intrinsics Programming Manual
+  + Volume Four -- X Toolkit Intrinsics Programming Manual
 
-  + Volume Five −− X Toolkit Intrinsics Reference Manual
+  + Volume Five -- X Toolkit Intrinsics Reference Manual
 
-  + Volume Six −− Motif Programming Manual
+  + Volume Six -- Motif Programming Manual
 
-  + Volume Seven −− XView Programmer's Guide
+  + Volume Seven -- XView Programmer's Guide
 
-  + Volume Eight −− X Administrator's Guide (forthcoming)
+  + Volume Eight -- X Administrator's Guide (forthcoming)
 
   + PHIGS Programming Manual
 
   + PHIGS Reference Manual
 
-  + Quick Reference −− The X Window System in a Nutshell
+  + Quick Reference -- The X Window System in a Nutshell
 
-## Example Search
+## Example Searching
 
-- Insert unicode character (`Ctrl+Shift+u`), code`2212` to insert Minus
+- Insert unicode character (`Ctrl+Shift+u`), code `2212` to insert Minus
   Sign character.
 
 # Introduction
@@ -1325,12 +1324,34 @@ XLIB Programming Manual, Rel. 5
 
 ### Window Management
 
-- Applications do not actually control such things as where the window
-  appears or what size it is (clients give _hints_).
+- X is policy free of window management and UI.
+
+- Applications just give _hints_ about **how long** and **where** it
+  would like to be displayed.
+
+- The _window manager_ allows user to:
+
+  + Start new applications
+
+  + Move
+
+  + Resize
+
+  + Control stacking order of windows
+
+  according to _window layout policy_.
+
+### Extensions to X
+
+- How does it work?
 
 ## X Window System Software Architecture
 
 - All clients except the window manager are called applications.
+
+## Overview of Xlib
+
+- _Table 1-1_: Xlib routines grouped by function.
 
 # X Concepts
 
@@ -1340,6 +1361,10 @@ XLIB Programming Manual, Rel. 5
 
 - Four types of packets: requests, replies, events, errors.
 
+- When Xlib **receives** a reply, it places the requested data to
+  arguments or returned value of Xlib routine that generated the
+  request.
+
 - Events are kept in a queue in Xlib and can be read one at a time by
   the client.
 
@@ -1348,7 +1373,7 @@ XLIB Programming Manual, Rel. 5
 
 ### Buffering
 
-- Xlib save up requests instead of sending them to the server
+- Xlib **save up** requests instead of sending them to the server
   immediately, so the program can continue running instead of waiting,
   better net work performance.
 
@@ -1371,7 +1396,7 @@ XLIB Programming Manual, Rel. 5
   used to communicate with other clients.
 
 - An atom is an ID of a property. Some atoms a called _predefined
-  atom_s (XA\_\*), are defined when the server initializes.
+  atoms_ (XA\_\*), are defined when the server initializes.
 
 - `XInternAtom()`
 
@@ -1450,7 +1475,7 @@ XLIB Programming Manual, Rel. 5
 ### Pixels and Colors
 
 - The value of each pixel is an index to a lookup table called
-  _colormap_(RGB value). Pixel value = index.
+  _colormap_ (RGB value). Pixel value = index.
 
   Each member of colormap is called a _colorcell_.
 
@@ -1476,7 +1501,7 @@ XLIB Programming Manual, Rel. 5
 - A single plane of pixmap of any depth can be copied into any window
   with `XCopyPlane()`.
 
-### Drawing and Graphic Context
+### Drawing and the Graphics Context
 
 - The GC is created by the client but stored in the server (network
   trans).
@@ -1614,12 +1639,11 @@ XLIB Programming Manual, Rel. 5
 - `Display` structure is intended to be opaque, the Xlib's authors want
   to retain the option to change the member in the `Display` structure
   without making existing clients obsolete.
+
 ### Getting Window Information
 
 - `DisplayWidth()` locally (stored in `dpy`, but only for the root
   window), `XGetGeometry()` remotely.
-
-### Preparing a Icon Pixmap
 
 ### Communicating with the Window Manager
 
@@ -1639,7 +1663,7 @@ XLIB Programming Manual, Rel. 5
   `min_height`, only one of these pairs should be set.
 
 - `win_gravity`, [Xlib center window - Stack
-  Overflow](https://stackoverflow.com/questions/8867715/xlib-center-window)
+  Overflow](https://stackoverflow.com/a/8958747/6818260)
 
 ### Select Desired Event Types
 
@@ -1693,4 +1717,107 @@ XLIB Programming Manual, Rel. 5
 
 - When the window was first mapped, the `ConfigureNotify` event appears
   on the queue before the first `Expose` event.
+
+# Window Attributes
+
+## Setting Window Attributes
+
+- When creating a window with `XCreateSimpleWindow()`, most of the
+  attributes are inherited from the parent.
+
+## The Window Attribute Structure
+
+- Some convenience routines to set individual attribute:
+  `XSelectInput()`, `XSetWindowBorder()`, `XSetWindowBackground()`, etc.
+
+## Settable Attributes
+
+- `InputOnly` only have a limited set of attributes, any attempt to set
+  attributes other than five of these will cause a `BadMatch` error.
+
+### The Window Background
+
+- The background of exposed areas of the windows is automatically
+  repainted by the server, regardless of whether the application selects
+  the `Expose` event or not.
+
+- However, changes in background attributes will not take effect until
+  the server generates the next `Expose` event on that window, so call
+  `XClearWindow()` and `XFlush()`.
+
+#### `background_pixmap`
+
+- `ParentRelative`: use parent background and tiling origin is parent's
+  origin.
+
+### The Window Border
+
+- Unlike window background, changes to window's border attributes are
+  reflected immediately.
+
+### Bit Gravity
+
+- `*_gravity`: which edge(s) the real gravity is.
+
+- Bit gravity instruct the server to reserve the window content when
+  resizing, allows some client to avoid redrawing parts of the windows.
+
+- Some servers do not implement bit gravity, they just use `ForgetGravity`.
+
+- `Expose` event **only** will be generated when contents has been lost.
+
+### Window Gravity
+
+- [Center a window - SO](https://stackoverflow.com/a/8958747/6818260)
+
+  `WM_NORMAL_HINTS` is a window property, `X_SIZE_HINTS` is the type of
+  `WM_NORMAL_HINTS` (`XSizeHints`).
+
+- The `UnmapGravity`.
+
+### Backing Store
+
+- `DoesBackingStore()`
+
+- `backing_planes` is a mask specifies which planes must be preserved
+  (default all 1's).
+
+  `backing_pixel` (default all 0's) specify what bits to use in planes
+  not covered by `backing_planes`??
+
+- If the server is maintaining the contents of the window, there is
+  **no** `Expose` events will be generated when that window is exposed.
+
+- `ForgetGravity` > `backing_store`.
+
+### Saving Under
+
+- This is most useful for pop-up windows, which need to be on the screen
+  on briefly.
+
+  Pop-up windows usually are children of the root window.
+
+- `DoesSaveUnders()`
+
+- `ForgetGravity` > `backing_store`.
+
+### Substructure Redirect Override
+
+- Most useful for menus that are frequently mapped and almost
+  immediately unmapped again.
+
+- Dialog boxes: pop-up window with minimal intervention
+  (`XA_WM_TRANSIENT_FOR`)
+
+## Information from the XWindowAttributes Structure
+
+- `all_event_mask`: all the event masks selected on the window by
+  **all** clients.
+
+  `your_event_mask` all the event masks selected by **requesting**
+  client.
+
+# The Graphics Context
+
+
 

@@ -335,10 +335,10 @@ control operators `|` or `|&`.
     application (or a group of inter-related applications) between
     invocations and between different instances of the same application.
 
-    * actions history (logs, history, recently used files, …)
+    * actions history (logs, history, recently used files, ...)
 
     * current state of the application that can be reused on a restart
-      (view, layout, open files, undo history, …)
+      (view, layout, open files, undo history, ...)
 
 #### `XDG_CACHE_HOME`
 
@@ -608,13 +608,13 @@ Mode_switch [suck](https://unix.stackexchange.com/a/55154)
 - Note then clean/rinse and link to your knowledge or existed notes or
   internet.
 
-## How to read and take note?
+## How to read and take note
 
 - Read a section/chapter at once, think, take note from the memory.
 
 - Take really short notes, include links to read more.
 
-- Later condense them as much as possible.
+- Later, **condense** them as much as possible.
 
 - How to mark what you already know or do not know??
 
@@ -632,12 +632,12 @@ Mode_switch [suck](https://unix.stackexchange.com/a/55154)
 
   Can not find the (capable) way to preview/view markdown in vim.
 
-  Convert from *markdown* to *pdf* with `pandoc` (nah `f***` it).
-
-  + `make` is a choice.
+  Convert from *markdown* to *pdf* with `pandoc` to check the result.
 
   + A lot of cool stuff like highlight link and code, TOC, heading
     number, .etc
+
+  + `make` is a choice.
 
 - View pdf in `zathura`.
 
