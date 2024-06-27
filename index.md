@@ -501,58 +501,6 @@ X Server <====> X Window Manager
 
   + How about multi-screen? How Xlib handles that?
 
-### Graphics Contexts
-
-- `GC` is just a tool/options to setup a drawing.
-
-### Pixmaps
-
-- A `Drawable` (same as `Window`), redraw a window.
-
-- Can be copy to a window automatically by setting it as the window's
-  background.
-
-### XIDs
-
-- The clients pick an unused ID in it's range.
-
-### Atoms
-
-- To reduce retransmission of common strings.
-
-### Grabs
-
-- To have a hotkey that goes to a certain application regardless of
-  which application currently has the input focus.
-
-### Window manager
-
-- Duties:
-
-  + Position.
-
-  + Appearance: border, title, (taskbar), etc.
-
-  + Move, resize.
-
-  + Control of input to windows.
-
-  + Application launcher.
-
-- `bitmap` (bit matrix of pixels) one bit per pixel (black and white).
-  The bits are sometimes called _planes_.
-
-  `pixmap` (multi-bitmap, depth `d`) used for images multiple bits per
-  pixel (multi colors).
-
-  An 8-bit per pixel RGB image has 3 channels (R, G, B) can have 256
-  possible values for each channel, which mean over 16m possible color
-  values.
-
-  Remind: `unsigned long` has about 32 or 64 bits.
-
-- Substructure redirection, register `SubstructureRedirectMask`.
-
 ## X keyboard
 
 TODO: Learn X keyboard extension! Worth it?
@@ -612,9 +560,9 @@ Mode_switch [suck](https://unix.stackexchange.com/a/55154)
 
 - Read a section/chapter at once, think, take note from the memory.
 
-- Take really short notes, include links to read more.
+- Take really short notes with highlight, include links to read more.
 
-- Later, **condense** them as much as possible.
+- Later, highlight and **condense** them as much as possible.
 
 - How to mark what you already know or do not know??
 
