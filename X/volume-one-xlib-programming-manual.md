@@ -1385,42 +1385,58 @@ XLIB Programming Manual, Rel. 5
 - The server maintain the resources (windows, fonts, cursor, .etc) and
   the client have the IDs of the resources.
 
+  A client can manage resource that created by other client if they
+  knows the ID.
+
 - Another use of the term resources is a **user-preference** of an
   application.
 
 ### Properties and Atoms
 
-- `xprop(1)`, `xwininfo(1)`
+- _Property_ is a way to **communicate** with other clients: a packet of
+  information associated with a window.
 
-- A property is a packet of information associated with a window to be
-  used to communicate with other clients.
+- A property have:
 
-- An atom is an ID of a property. Some atoms a called _predefined
-  atoms_ (XA\_\*), are defined when the server initializes.
+  + A string name.
 
-- `XInternAtom()`
+  + An _atom_ is an **ID** of a property.
+
+- `XInternAtom()`, `xprop(1)`, `xwininfo(1)`
+
+-  Some atoms a called _predefined atoms_ (`XA_*`), are defined when the
+   server initializes.
+
+- Both an atom and a window are needed to uniquely identify a property??
 
 ### The Window Manager
 
 - Much of the communication between clients and the WM and vice versa
-  occurs through properties (hints).
+  occurs through properties (many are know as _hints_).
 
 - An application must be prepared for the WM to ignore, modify, or honor
   the preferences it indicates through the WM hints.
 
-- Appendix L, Interclient Communication Conventions, of Volume Zero, X
-  Protocol Reference Manual.
+- Appendix L, _Interclient Communication Conventions, of Volume Zero, X
+  Protocol Reference Manual_.
 
-- Substructure redirection, substructure refers to size, position, and
-  overlapping order of the children of the window (window configuration).
+- _Substructure redirection_, substructure refers to size, position,
+  border and stacking order (window configuration).
 
-- Substructure redirection has two implications.
+  For **temporary window** such as pop-up menus and dialog boxes,
+  substructure redirection can be turn off by a window attribute.
 
-- WM is a session manager?
+- Substructure redirection has two **implications**.
+
+- WM as a _session manager_??
 
 ## What are X Windows?
 
 ### Window characteristics
+
+- Window can not receive input from keyboard or pointer while the
+  pointer is outside itself **unless** a _grab_ or _keyboard focus_ is
+  in effect.
 
 - Some window characteristics are known as the _window configuration_:
 
@@ -1432,6 +1448,8 @@ XLIB Programming Manual, Rel. 5
     itself origin.
 
   + Window's **stacking order** among the windows with the same parent.
+
+  because the effect the layout of windows on the screen.
 
 - The height, the width and the position are collectively called window
   _geometry_.
@@ -1454,76 +1472,97 @@ XLIB Programming Manual, Rel. 5
 
 - Each screen has it own window hierarchy.
 
+  [Screen terminology - SO](https://unix.stackexchange.com/a/367765)
+
+  Moving window to another screen: un-mapping and re-mapping it.
+
 - At the top is the _root window_, which fills entire screen and is
   created by the X server as it starts up.
 
-- The children of the root window are the top-level windows.
+- The children of the root window are the _top-level windows_.
 
 ### Mapping and Visibility
 
-- `XMapWindow()` map a window in its **current position** in the
-  stacking order.
+- `XMapWindow()` map a window in its **current** position in the
+  stacking order; `XMapRaised()`, `XMapSubwindows()`.
 
-- Five factors can effect a newly created or aldready mapped window is
-  visible.
+- **Five** factors can effect a newly created or already mapped window
+  is visible.
+
+- `XUnmapWindow()` un-maps and erases the window and **all** descendants.
 
 - A client must wait for the first `Expose` event before assuming that
-  its window has visible and drawing to it.
+  its window has visible and drawing to it (SR assumptions).
 
 ## Introduction to X Graphics
 
 ### Pixels and Colors
 
-- The value of each pixel is an index to a lookup table called
-  _colormap_ (RGB value). Pixel value = index.
+- The value of each pixel is just an **index** to a lookup table called
+  a _colormap_ (RGB value).
 
   Each member of colormap is called a _colorcell_.
 
 - Each window can potential specify a difference colormap.
 
+- X allows clients to have private colorcells or to create _virtual
+  colormaps_ which are then swapped in to the _hardware colormap_ (if it
+  is writable) when necessary.
+
 ### Pixels and Planes
 
-- The number of bits per pixel is also refered to as the **number** of planes.
+- The number of bits/pixel is **also** referred to as the number of planes.
+
+  [Depth vs planes - SO](https://stackoverflow.com/a/56122746/6818260)
 
 - X11 supports up to 32 planes.
 
+- How to calculate from _source_ pixel to _destination_ pixel values.
+
 ### Pixmaps and Drawables
 
-- A pixmap is a block of off-screen memory in the server.
+- Pixmap and window are collectively known as **drawables**.
 
-  Pixmap and window are collectively known as drawables.
+- A pixmap is a block of **off-screen** memory in the server.
 
-- Pixmap is an array of pixel values.
+  It is an array of pixel values.
 
-- Always remember to clear a pixmap created with `XCreatePixmap()`
+  A pixmap has no _colormap_. A window do.
+
+- Always remember to **clear** a pixmap created with `XCreatePixmap()`
   before using it.
 
 - A single plane of pixmap of any depth can be copied into any window
   with `XCopyPlane()`.
 
+- Pixmap **drawbacks**: memory and copying.
+
+- A pixmap of depth 1 is known as a _bitmap_ (a two-dimensional array).
+
 ### Drawing and the Graphics Context
 
-- The GC is created by the client but stored in the server (network
-  trans).
+- GC stores variables for drawing graphics such as line width, colors,
+  fill patterns (drawing settings).
+
+- Routines that draw graphics are generically called _graphics primitives_.
 
 ### Tiles and Stipples
 
-- How do we use by setting values in GC?
+- How do we set values in GC?
 
 ## More on Window Characteristics
 
 ### Window Attributes
 
-- Background, Border, Bit Gravity, Window Gravity, Backing Store, Saving
-  Under, Events, Substructure Redirect Override, Colormap, Cursor.
+- `XChangeWindowAttributes()` or other individual routines.
 
 - Attributes do not determine how graphics requests are interpreted;
-  this is the job of the graphics context (GC).
+  this is the job of the GC.
 
 ### Window Configurations
 
-- Window configurations are stored in `XWindowAttribute` structure but
-  these factors are handled differently.
+- Window configurations are stored in `XWindowAttribute` structure,
+  changing the top-level window must be done in cooperation with the WM.
 
 - There are certain rules applications must follow so that the window
   manager can be response for controlling what is on the screen and
@@ -1541,14 +1580,16 @@ XLIB Programming Manual, Rel. 5
 
   + Can not have InputOutput windows as children.
 
-- The class of window is assigned at creation and can not be changed.
+- The class of window is assigned at creation and can **not** be changed.
 
 ### Depth and Visual
 
-- The depth and visual of window is assigned at creation and can not be
-  changed.
+- The _depth_ is the number of planes.
 
-- The depth of an `InputOnly` is always 0.
+- The _depth_ and _visual_ of window is assigned at creation and can
+  **not** be changed.
+
+- The `InputOnly` window have the depth is always **0**.
 
   For `InputOutput` it use `CopyFromParent` when `XCreateWindow()`.
 
@@ -1556,25 +1597,52 @@ XLIB Programming Manual, Rel. 5
   display hardware in determining the way pixel values are translated
   into visible colors within a particular window.
 
+- `XVisualInfo`
+
+### Special Characteristics of the Root Window
+
+- Always mapped.
+
+- Its size can not be changed.
+
+- Its uper-left corner is always at uper-left corner of the screen,
+  where the global coordinate is (0, 0).
+
+- It has a zero-width border.
+
+- It has some attributes: background, colormap, cursor, event mask.
+
 ## Introduction to Events
 
 ### What is a Event?
+
+- The queued events can be read in any subsequent time in any order.
 
 - Events for user input and to control user interface.
 
 - Events that report the side effect of window operations.
 
-  Events to help clients communicate with each other and with the WM.
+  `GravityNotify`
+
+- Events to help clients **communicate** with each other and with the WM.
 
 ### Selection and Propagation of Events
 
-- Event propagates upward through window hierarchy until the event type
-  is found in `event_mask` or `do_not_propagate_mask`.
+- `XSelectInput()`, `XChangeWindowAttributes()`, `wa.event_mask`
 
-- Events other than pointer and keyboard events do not propagate.
+- Event **propagates upward** through window **hierarchy** until the
+  event type is found in `event_mask` or `do_not_propagate_mask`.
 
-- For most types of events, a copy of an event can be sent to more than
+- Events other than pointer and keyboard events do **not** propagate.
+
+- For most types of events, a copy of an event can be sent to **more** than
   one client if each client has selected that event type on that window.
+
+  Each client has it own mask on each window.
+
+  `XWindowAttributes`, `XSetWindowAttributes`, and client structure??
+
+  Rare: a window can **belong** to two window hierarchies of two applications.
 
 ### The Event Queue
 
@@ -1585,9 +1653,41 @@ XLIB Programming Manual, Rel. 5
 
 ### Writing an X Application
 
+#### Resources and User Customizability
+
+- An application should not hardcode all the options possible under X:
+  colors, fonts, which display and screen to use, size, position, .etc
+
+- An application should provide command line options.
+
+  _Resources_. `XGetDefault()` (can't find the function manual).
+
+#### Compiling and Linking X Programs
+
+- If use utilities libraries, their flags must be placed before `-lX11`.
+
+- If error `X11/Xos.h` not found, probably on a System V that does not
+  define the symbol `SYSV`, to do so `-DSYSV`.
+
 #### Naming Conventions
 
-- User constants and macros should be all caps.
+- The macro name of macros do not begin with an X.
+
+  Macros use for _quarks_ is an exception, perhaps because they once
+  were part of the separate library (`Xrm`).
+
+- Predefined atom uses all uppercase with `_`'s separating the words (`XA_*`).
+
+- User constants and macros should be **all** caps.
+
+- User defined function perhaps should have the first letter of the
+  first word **lowercase**.
+
+#### Using Structures, Symbols, and Masks
+
+- When setting a server resource, both a structure value and a mask is specified.
+
+  The mask specifies which member values in specified structure will be updated.
 
 #### Performance Optimizing
 
@@ -1770,8 +1870,8 @@ XLIB Programming Manual, Rel. 5
 
 - [Center a window - SO](https://stackoverflow.com/a/8958747/6818260)
 
-  `WM_NORMAL_HINTS` is a window property, `X_SIZE_HINTS` is the type of
-  `WM_NORMAL_HINTS` (`XSizeHints`).
+  **WM_NORMAL_HINTS** is a window property, **X_SIZE_HINTS** is the type of
+  **WM_NORMAL_HINTS** (`XSizeHints`).
 
 - The `UnmapGravity`.
 
@@ -1818,6 +1918,7 @@ XLIB Programming Manual, Rel. 5
   client.
 
 # The Graphics Context
+
 
 
 
