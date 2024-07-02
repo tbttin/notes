@@ -283,6 +283,12 @@
 
   + To turn it off: `:diffo[ff]` or `:diffo[ff]!` 
 
+# Vimscript
+
+- Locate/search the function: `:verb[ose] function /func-name`.
+
+- Debug/verbose/trace: `-N` or `'verbose'` (at specific time?).
+
 # Miscellany
 
 - Incompletion mode / context-aware word completion:
