@@ -1481,6 +1481,8 @@ XLIB Programming Manual, Rel. 5
 
 - The children of the root window are the _top-level windows_.
 
+  Not the WM's reparent one.
+
 ### Mapping and Visibility
 
 - `XMapWindow()` map a window in its **current** position in the
@@ -1671,7 +1673,7 @@ XLIB Programming Manual, Rel. 5
 
 #### Naming Conventions
 
-- The macro name of macros do not begin with an X.
+- The macro name of macros do not begin with an `X`.
 
   Macros use for _quarks_ is an exception, perhaps because they once
   were part of the separate library (`Xrm`).
@@ -1685,72 +1687,122 @@ XLIB Programming Manual, Rel. 5
 
 #### Using Structures, Symbols, and Masks
 
-- When setting a server resource, both a structure value and a mask is specified.
+- When setting a server resource, both a **value structure** and a **mask** is specified.
 
   The mask specifies which member values in specified structure will be updated.
 
 #### Performance Optimizing
 
-- Avoid using functions that require protocol replies (having `Fetch`,
-  `Get`, `Query` in their name) in event loop.
+- Whenever possible **avoid** using functions that require protocol replies
+  (having `Fetch`, `Get`, `Query` in their name) especially in an event **loop**.
+
+#### ANSI-C and POSIX Portibility
+
+- Many systems do not implement (of fully implement) these standards.
+
+- MIT R5 distribution defines the new header files
+  (`<X11/Xfunctproto.h`, `X11/Xfuncs.h`, `X11/Xosdefs.h` and
+  `X11/Xos.h`) that mask the differences between the systems.
+
+  They are helpful to write a portable application.
 
 ### Debugging an X Application
 
-- Some useful tests.
+- Use _dbx_ to avoid the need to place `printf`s and recompile.
+
+- `xwininfo(1)` (with `-all` option), `xprop(1)`
+
+- Turn off _buffering_ with `XSynchronize()` while debug protocol errors.
+
+- Global debug header file.
+
+- Some useful tests, network, bit orders, .etc
 
 #### Error
 
-- Three levels of error handling:
+- User implement level errors by monitoring the server return status.
 
-  + User implement level error by monitoring the server return status.
+- Protocol errors, usually caused by a programming errors.
 
-  + Protocol error, usually caused by a programming error.
+  These errors are sent to `XErrorHandler`.
 
-    These errors are sent to `XErrorHandler`.
+- Fatal system errors such as crash or network failure.
 
-  + Fatal system error such as crash or network failure.
-
-    These errors are sent to `XIOErrorHandler`.
+  These errors are sent to `XIOErrorHandler`.
 
 - User-defined error-handling recommendations: `XGetErrorText()`,
-  `XGetErrorDatabaseText()`
+  `XGetErrorDatabaseText()`.
 
 #### Synchronizing Errors
 
-- `XSynchronize()`
+- It is often informative to look at the **protocol requests** as well as
+  the **error code** to determine which function the error occurred in.
+
+- `XSynchronize()`, `_XDebug`
 
 # Basic Window Program
 
 ## The Main of `basicwin`
+
+### Include Files and Declarations
+
+- The `Display` variable is _filled_ **after** this program connects to a
+  server by calling `XOpenDisplay()`.
 
 ### Connecting to a Server
 
 - `$DISPLAY` and `display_name` argument to `XOpenDisplay()` have the
   same format: `host:server:screen`
 
-  + host: refers to the name of the machine running the server.
+  + _host_: refers to the name of the machine running the server.
 
-  + server: the server number on that machine.
+  + _server_: the server number on that machine.
 
-  + screen: the screen number on that server.
+  + _screen_: the screen number on that server.
+
+- Potential **issues**:
+
+  + Display name is not set correctly.
+
+  + Network connection.
+
+  + Protocol version do not match.
+
+  + Permission: current host is not in _host access list_ of the server.
 
 ### Display Macros
 
-- `Display` structure is intended to be opaque, the Xlib's authors want
+- A complete set of macros that access the `Display` structure: Appendix
+  C, _Macros_, of _Volume Two_, _Xlib Reference Manual_.
+
+  `Display` structure is intended to be **opaque**, the Xlib's authors want
   to retain the option to change the member in the `Display` structure
   without making existing clients obsolete.
 
 ### Getting Window Information
 
 - `DisplayWidth()` locally (stored in `dpy`, but only for the root
-  window), `XGetGeometry()` remotely.
+  window), `XGetGeometry()` or `XGetWindowAttributes()` remotely.
+
+- Pixels spacing: `DisplayWidthMM()` .
+
+### Color Strategy
+
+- Applications do **not** choose pixel values, they choose colors and
+  are returned pixel values by `BlackPixel()` .etc.
 
 ### Communicating with the Window Manager
 
-- Before mapping, an application must set the standard properties to
+- Before mapping, an application must set the **standard properties** to
   tell the WM some essential things about the application.
 
-- The standard properties are associated with the top level window.
+- The standard properties are associated with the top-level window.
+
+- Docs: _Inter-Client Communication Conventions Manual (ICCM).
+
+- The minimum set of standard properties.
+
+- They are just hints (be ignored or no WM at all).
 
 - `XSetWMProperties()`, `XSiseHints`, `.flags`: `PSize` and `USSize`
 
@@ -1760,9 +1812,9 @@ XLIB Programming Manual, Rel. 5
   `height_inc` (WM should resize in steps instead of single pixels).
 
   `base_width` and `base_height` take priority over `min_width` and
-  `min_height`, only one of these pairs should be set.
+  `min_height`, and **only** one of these pairs should be set.
 
-- `win_gravity`, [Xlib center window - Stack
+  `win_gravity`, [Xlib center window - Stack
   Overflow](https://stackoverflow.com/a/8958747/6818260)
 
 ### Select Desired Event Types
