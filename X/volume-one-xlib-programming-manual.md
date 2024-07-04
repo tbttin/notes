@@ -1271,41 +1271,41 @@ XLIB Programming Manual, Rel. 5
 
 ## Related Documents
 
-- The C Programming Language by B. W. Kernighan and D. M. Ritchie.
+- _The C Programming Language_ by B. W. Kernighan and D. M. Ritchie.
 
 - The following documents are included on the X11 source tape:
 
-  + Xt Toolkit Intrinsics by Joel McCormack, Paul Asente, and Ralph Swick
+  + _Xt Toolkit Intrinsics_ by Joel McCormack, Paul Asente, and Ralph Swick
 
-  + Xt Toolkit Widgets by Ralph Swick and Terry Weissman
+  + _Xt Toolkit Widgets_ by Ralph Swick and Terry Weissman
 
-  + Xlib-C Language X Interface by Jim Gettys, Ron Newman, and Robert Scheifler
+  + _Xlib-C Language X Interface_ by Jim Gettys, Ron Newman, and Robert Scheifler
 
-  + X Window System Protocol, Version 11 by Robert Scheifler
+  + _X Window System Protocol, Version 11_ by Robert Scheifler
 
 - The following other books on the X Window System are available from O'Reilly and Associates, Inc.:
 
-  + Volume Zero -- X Protocol Reference Manual
+  + Volume Zero -- _X Protocol Reference Manual_
 
-  + Volume Two -- Xlib Reference Manual
+  + Volume Two -- _Xlib Reference Manual_
 
-  + Volume Three -- X Window System User's Guide
+  + Volume Three -- _X Window System User's Guide_
 
-  + Volume Four -- X Toolkit Intrinsics Programming Manual
+  + Volume Four -- _X Toolkit Intrinsics Programming Manual_
 
-  + Volume Five -- X Toolkit Intrinsics Reference Manual
+  + Volume Five -- _X Toolkit Intrinsics Reference Manual_
 
-  + Volume Six -- Motif Programming Manual
+  + Volume Six -- _Motif Programming Manual_
 
-  + Volume Seven -- XView Programmer's Guide
+  + Volume Seven -- _X View Programmer's Guide_
 
-  + Volume Eight -- X Administrator's Guide (forthcoming)
+  + Volume Eight -- _X Administrator's Guide_ (forthcoming)
 
-  + PHIGS Programming Manual
+  + _PHIGS Programming Manual_
 
-  + PHIGS Reference Manual
+  + _PHIGS Reference Manual_
 
-  + Quick Reference -- The X Window System in a Nutshell
+  + Quick Reference -- _The X Window System in a Nutshell_
 
 ## Example Searching
 
@@ -1324,7 +1324,7 @@ XLIB Programming Manual, Rel. 5
 
 ### Window Management
 
-- X is policy free of window management and UI.
+- X is **policy free** of window management and UI.
 
 - Applications just give _hints_ about **how long** and **where** it
   would like to be displayed.
@@ -1339,7 +1339,7 @@ XLIB Programming Manual, Rel. 5
 
   + Control stacking order of windows
 
-  according to _window layout policy_.
+  according to the WM _window layout policy_.
 
 ### Extensions to X
 
@@ -1347,7 +1347,7 @@ XLIB Programming Manual, Rel. 5
 
 ## X Window System Software Architecture
 
-- All clients except the window manager are called applications.
+- All clients **except** the window manager are called applications.
 
 ## Overview of Xlib
 
@@ -1365,7 +1365,7 @@ XLIB Programming Manual, Rel. 5
   arguments or returned value of Xlib routine that generated the
   request.
 
-- Events are kept in a queue in Xlib and can be read one at a time by
+- Events are kept in a **queue** in Xlib and can be read one at a time by
   the client.
 
 - An error is like an event, but it is handled by an error-handling
@@ -1375,9 +1375,9 @@ XLIB Programming Manual, Rel. 5
 
 - Xlib **save up** requests instead of sending them to the server
   immediately, so the program can continue running instead of waiting,
-  better net work performance.
+  again, better net work performance.
 
-- Xlib set the buffer full of request to the server under **three
+- Xlib sent the buffer full of request to the server under **three
   conditions** with examples.
 
 ### Resources
@@ -1434,11 +1434,11 @@ XLIB Programming Manual, Rel. 5
 
 ### Window characteristics
 
-- Window can not receive input from keyboard or pointer while the
-  pointer is outside itself **unless** a _grab_ or _keyboard focus_ is
-  in effect.
+- Window can **not** receive input from keyboard or pointer while the pointer
+  is outside itself **unless** a _grab_ or _keyboard focus_ is in effect.
 
-- Some window characteristics are known as the _window configuration_:
+- Some window characteristics are known as the _window configuration_
+  because they effect the layout of windows on the screen:
 
   + Window's **with** and **height** in pixels, not include the border.
 
@@ -1449,13 +1449,10 @@ XLIB Programming Manual, Rel. 5
 
   + Window's **stacking order** among the windows with the same parent.
 
-  because the effect the layout of windows on the screen.
-
-- The height, the width and the position are collectively called window
+  The width, the height and the position are collectively called window
   _geometry_.
 
-- The **depth** and the **visual** together determine its color
-  characteristics.
+- The **depth** and the **visual** together determine its _color characteristics_.
 
   + The depth is the number of bits available for each pixel to
     represent color.
@@ -1523,13 +1520,13 @@ XLIB Programming Manual, Rel. 5
 
 ### Pixmaps and Drawables
 
-- Pixmap and window are collectively known as **drawables**.
+- _Pixmap_ and _window_ are collectively known as **drawables**.
 
-- A pixmap is a block of **off-screen** memory in the server.
+- A _pixmap_ is a block of **off-screen** memory in the server.
 
-  It is an array of pixel values.
+  An array of pixel values.
 
-  A pixmap has no _colormap_. A window do.
+  It has no _colormap_. Window do.
 
 - Always remember to **clear** a pixmap created with `XCreatePixmap()`
   before using it.
@@ -1543,7 +1540,7 @@ XLIB Programming Manual, Rel. 5
 
 ### Drawing and the Graphics Context
 
-- GC stores variables for drawing graphics such as line width, colors,
+- _GC_ stores variables for drawing graphics such as line width, colors,
   fill patterns (drawing settings).
 
 - Routines that draw graphics are generically called _graphics primitives_.
@@ -1624,7 +1621,7 @@ XLIB Programming Manual, Rel. 5
 
 - Events that report the side effect of window operations.
 
-  `GravityNotify`
+  `GravityNotify` when window gravity take effect.
 
 - Events to help clients **communicate** with each other and with the WM.
 
@@ -1666,7 +1663,7 @@ XLIB Programming Manual, Rel. 5
 
 #### Compiling and Linking X Programs
 
-- If use utilities libraries, their flags must be placed before `-lX11`.
+- If use utilities libraries, their flags must be placed **before** `-lX11`.
 
 - If error `X11/Xos.h` not found, probably on a System V that does not
   define the symbol `SYSV`, to do so `-DSYSV`.
@@ -1678,7 +1675,7 @@ XLIB Programming Manual, Rel. 5
   Macros use for _quarks_ is an exception, perhaps because they once
   were part of the separate library (`Xrm`).
 
-- Predefined atom uses all uppercase with `_`'s separating the words (`XA_*`).
+- Predefined atom uses all uppercase with `_` separating the words (`XA_*`).
 
 - User constants and macros should be **all** caps.
 
@@ -1698,7 +1695,7 @@ XLIB Programming Manual, Rel. 5
 
 #### ANSI-C and POSIX Portibility
 
-- Many systems do not implement (of fully implement) these standards.
+- Many systems do not implement (or fully implement) these standards.
 
 - MIT R5 distribution defines the new header files
   (`<X11/Xfunctproto.h`, `X11/Xfuncs.h`, `X11/Xosdefs.h` and
@@ -1798,7 +1795,7 @@ XLIB Programming Manual, Rel. 5
 
 - The standard properties are associated with the top-level window.
 
-- Docs: _Inter-Client Communication Conventions Manual (ICCM).
+- Docs: _Inter-Client Communication Conventions Manual_ (ICCM).
 
 - The minimum set of standard properties.
 
@@ -1889,7 +1886,7 @@ XLIB Programming Manual, Rel. 5
 - When the window was first mapped, the `ConfigureNotify` event appears
   on the queue **before** the first `Expose` event.
 
-  `ConfigureNotify` to check the window size, `Epose` to display the
+  `ConfigureNotify` to check the window size, then `Epose` to display the
   message (too small, .etc).
 
 ### Error Handling
@@ -1903,29 +1900,51 @@ XLIB Programming Manual, Rel. 5
 ## Setting Window Attributes
 
 - When creating a window with `XCreateSimpleWindow()`, most of the
-  attributes are inherited from the parent.
+  attributes are **inherited** from the parent.
 
 ## The Window Attribute Structure
 
-- Some convenience routines to set individual attribute:
-  `XSelectInput()`, `XSetWindowBorder()`, `XSetWindowBackground()`, etc.
+- `XWindowAttributes` is the **read-only** structure that contains all
+  the attributes.
+
+- Some _convenience routines_ to set individual attribute: `XSelectInput()`,
+  `XSetWindowBorder()`, `XSetWindowBackground()`, etc. (mind the network trans)
 
 ## Settable Attributes
 
-- `InputOnly` only have a limited set of attributes, any attempt to set
-  attributes other than five of these will cause a `BadMatch` error.
+- Attributes that control the **appearance**: `border_width`, `background_pixel`, .etc
+
+- Attributes that control the **redrawing**: `backing_store`,
+  `backing_bit`, `save_under`, .etc
+
+- Attributes that control the **selection and propagation** of events:
+  `event_mask`, `do_not_propagate_mask`.
+
+- Attributes that control the **anchoring** of the window's contents:
+  `win_gravity`, `bit_gravity`.
+
+- And `overide_redirect`. In practice, this attribute **only** effects the
+  top-level windows of an application.
+
+- `InputOnly` window only have a limited set of attributes.
+
+  Any attempt to set attributes other than **five** of these will cause a
+  `BadMatch` error.
 
 ### The Window Background
 
-- The background of exposed areas of the windows is automatically
-  repainted by the server, regardless of whether the application selects
-  the `Expose` event or not.
+- The background of exposed areas of the windows is **automatically**
+  repainted by the server.
 
-- However, changes in background attributes will not take effect until
-  the server generates the next `Expose` event on that window, so call
+- Changes in background attributes will **not** take effect until the server
+  generates the next `Expose` event on that window, so call
   `XClearWindow()` and `XFlush()`.
 
+- `background_pixel` have higher priority than `background_pixmap`.
+
 #### `background_pixmap`
+
+- `XQueryBestTile()`
 
 - `ParentRelative`: use parent background and tiling origin is parent's
   origin.
@@ -1933,33 +1952,49 @@ XLIB Programming Manual, Rel. 5
 ### The Window Border
 
 - Unlike window background, changes to window's border attributes are
-  reflected immediately.
+  reflected **immediately**.
+
+  So it it possible to use window border to specify the client's state.
+
+- Some WMs manipulate the top-level border to indicate keyboard focus.
+
+- `border_pixel` have higher priority than `border_pixmap`.
 
 ### Bit Gravity
 
 - `*_gravity`: which edge(s) the real gravity is.
 
-- Bit gravity instruct the server to reserve the window content when
+- Bit gravity instruct the **server** to reserve the window content when
   resizing, allows some client to avoid redrawing parts of the windows.
 
-- Some servers do not implement bit gravity, they just use `ForgetGravity`.
+- `bit_gravity` is never _necessary_ in programs.
+
+  Some servers do not implement bit gravity, they just use `ForgetGravity`.
 
 - `Expose` event **only** will be generated when contents has been lost.
 
 ### Window Gravity
 
-- [Center a window - SO](https://stackoverflow.com/a/8958747/6818260)
+- The `window_gravity` is set on the children.
+
+- [Center a window - SO](https://stackoverflow.com/a/8958747/6818260),
+  one is for the server, one is for the WM.
 
   **WM_NORMAL_HINTS** is a window property, **X_SIZE_HINTS** is the type of
   **WM_NORMAL_HINTS** (`XSizeHints`).
 
-- The `UnmapGravity`.
+- `UnmapGravity`, `XMapSubWindows()`
 
 ### Backing Store
 
 - `DoesBackingStore()`
 
-- `backing_planes` is a mask specifies which planes must be preserved
+- Usage: client is **incapable** of redrawing or to be able to draw into a
+  window that is **obscured** or **unmapped**.
+
+- `backing_store` determines **when** and **if** a window's contents are preserved.
+
+  `backing_planes` is a mask specifies which planes must be preserved
   (default all 1's).
 
   `backing_pixel` (default all 0's) specify what bits to use in planes
@@ -1972,30 +2007,48 @@ XLIB Programming Manual, Rel. 5
 
 ### Saving Under
 
-- This is most useful for pop-up windows, which need to be on the screen
+- This is most useful for **pop-up** windows, which need to be on the screen
   on briefly.
 
-  Pop-up windows usually are children of the root window.
+- Pop-up windows usually are children of the **root** window.
+
+- The setting `save_under` **never** necessary, but it can improve the
+  performance in some cases.
 
 - `DoesSaveUnders()`
 
-- `ForgetGravity` > `backing_store`.
+- `ForgetGravity` > `backing_store`: the underlying window is resized
+  while partially obscured.
+
+### Event Handling
+
+- The `do_not_propagate_mask` attributes defines which events should not
+  be propagated to the ancestor windows when the event type is **not**
+  selected in that window.
 
 ### Substructure Redirect Override
 
-- Most useful for menus that are frequently mapped and almost
+- Most useful for **menus** that are frequently mapped and almost
   immediately unmapped again.
 
 - Dialog boxes: pop-up window with minimal intervention
   (`XA_WM_TRANSIENT_FOR`)
 
-## Information from the XWindowAttributes Structure
+## Information from the `XWindowAttributes` Structure
+
+- `depth`, `class`, `visual` and `screen` are **set** at the window
+  creation and can **not** be changed.
 
 - `all_event_mask`: all the event masks selected on the window by
   **all** clients.
 
   `your_event_mask` all the event masks selected by **requesting**
   client.
+
+- There are some fields that can be set (`XSetWindowAttributes`) but not
+  queried (`XWindowAttributes`).
+
+  These fields are background and border pixel value, pixmap and cursor.
 
 # The Graphics Context
 
