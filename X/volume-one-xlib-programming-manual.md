@@ -1541,7 +1541,7 @@ XLIB Programming Manual, Rel. 5
 ### Drawing and the Graphics Context
 
 - _GC_ stores variables for drawing graphics such as line width, colors,
-  fill patterns (drawing settings).
+  fill patterns (drawing settings/arguments for _graphics primitives_).
 
 - Routines that draw graphics are generically called _graphics primitives_.
 
@@ -2052,6 +2052,161 @@ XLIB Programming Manual, Rel. 5
 
 # The Graphics Context
 
+- Think of the GC as a box of settings, **contained** all drawing arguments
+  in to one single structure.
 
+- When a few setting of GC need to be changed, only the **selected** few
+  need to be sent, not entire GC.
 
+- The graphics primitive specifies the general shape of the graphics,
+  the GC specifies how to draw it.
+
+- Visualize the drawing process (single equation by the server) as
+  _"graphics pipeline"_ in four "stages":
+
+  + Sharpening (pixel selection)
+
+  + Colorizing (depth)
+
+  + Planes selection (to draw temporary graphics that can be erased)
+
+  + Combination (source bit and destination bit, by _logical functions_)
+
+    The WM use _rubber-banding_ effect to show the outline of the
+    moving/resizing window.
+
+## Creating and Setting a Graphics Context
+
+- `drawable` argument in `XCreateGC()` is for:
+
+  + Which _screen_ this GC is associated with.
+
+  + The _depth_ of the windows it can be used with.
+
+- _Table 5-1_ shows the value masks and the **default** values of `XGCValues`.
+
+## Switching Between Graphics Context
+
+- About performance compare to **modify** a few values of a single GC, it
+  depends on server implementation (GC caching).
+
+## Controlling Pixel Selection
+
+### Line Characteristics
+
+- `line_width`, `line_style`, `cap_style` and `joint_style` can be set
+  using `XSetLineAttributes()`.
+
+- `dash` and `dash_offset` can be set using `XSetDashes()`.
+
+XGCValues
+
+#### Line Width
+
+- `line_width` > 1 is considered as _wide_ line.
+
+  `line_width` = 0 is _thin_ line (considerd **faster** algorithm, but not
+  uniforms as wide line).
+
+#### Line Style
+
+- `LineOfDash`, **only** the dashes are drawn, with foreground pixel value.
+
+- `LineDoubleDash`, **dashes** are same as above, **gaps** with background pixel values.
+
+#### Cap Style
+
+- `cap_style` difines how the **endpoints** of lines are drawn.
+
+#### Joint Style
+
+#### Dash List and Offset
+
+- `dash_list` = [N, N] is equivilent to `dashes` = N
+
+- How `XGCValues.dashes` can store some thing like this: [4, 3]?
+
+### The Font
+
+- `font` is for text-drawing primitives that use this GC, `XSetFont()`.
+
+  If the font has **not** been loaded, the primitive tries to draw text will
+  **not** fail; it just will not draw.
+
+- `XLoadFont()`, `XLoadQueryFont()`, `font` can be set to `XFontStruct.fid`.
+
+### Fill Rule
+
+- `EvenOddRule` is the default.
+
+- `EvenOddRule`, if the areas **overlap** an odd number of times, they are
+  not drawn.
+
+### Arc Mode (for Filling)
+
+### Clip Mask
+
+- Pixels **not** represented by a set bit in the bitmap will not be drawn.
+
+- `XSetClipMask()`, `XSetClipRectangles()`, `XSetRegion()`.
+
+- `XSetClipOrigin()`
+
+## Controlling Coloring and Patterning
+
+- To use `foreground` pixel value or `tile` or `stipple`.
+
+  `XDrawString()`, `XDrawImageString()`.
+
+## Controlling Graphics Tricks
+
+- What the heck is this?
+
+  `((src FUNC dst) AND plane_mask) OR (dst AND (NOT plane_mask))`
+
+### Logical Functions
+
+- `function` defines the **logical function** between _source_ pixel
+  values and (old) _destination_ pixel values.
+
+  Logical functions also called _raster operation_ or _display operations_.
+
+- List of 16 logical function is shown in table 5-2. `GXinvert`, `GXor`??
+
+### Plane Mask
+
+- `plane_mask` defines which planes of the destination drawable are modified.
+
+## Graphics Exposure
+
+- Certain portion of _source_ region can be obscured, unmapped or
+  otherwise unavailable while using `XCopyArea()` or `XCopyLane()`.
+
+  `graphics_exposure` (default is `True`) will control **whether** or not
+  an event should be generated on the **destination** window.
+
+## Querying the Graphics Context
+
+- Xlib will **cache** all individual routines to set GC value, until the GC
+  is **needed**, `XFlushGC()` will defeat this feature.
+
+- In R4, `XGetGCValues()` has been added to read Xlib's cache of fields.
+
+- `XGetGCValues()` only works **locally**, fast but has some **drawbacks**.
+
+- `clip_mask` and `dashes` just cannot be queried.
+
+## The Default GC Versus Default Values of a GC
+
+- The server create a default GC when it starts up with `DefaultGC()` or
+  `XDefault()` (no manual).
+
+  The values in it must **not** be changed.
+
+- When we create a GC, its default values slightly different from the
+  values of the server default GC (foreground, background and font).
+
+- We always **must** set foreground and background value when create a GC.
+
+- Table 5-3 shows the default values of the GC that we create.
 
