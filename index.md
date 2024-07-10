@@ -456,6 +456,28 @@ From [cppreference](https://en.cppreference.com/w/c/language/switch).
 If declare variables in `case` statments, use `{}` to create a scope
 (auto storage duration).
 
+## Memory management
+
+### Stack memory function argument
+
+- Normally, string literals store in **static** memory, as function argument
+  they are passed by address.
+
+- To use the **stack** memory, wrap the argument in a `struct`:
+
+  ```c
+  struct bar {
+    int a[5];
+  } Bar;
+
+  Bar bar;
+  foo(bar);
+  ```
+
+- [tsoding -
+  Meta-programing](https://youtu.be/G6xxFGxIKAA?si=II_npvNSoHVGhAQq&t=3665)
+
+  Someone says the default stack size in linux is 8M.
 
 # X Window System
 
@@ -526,6 +548,8 @@ Mode_switch [suck](https://unix.stackexchange.com/a/55154)
 - Fast workflow.
 
   + Open `index.md` file quickly (hotkey or alias).
+
+    Use common regexable filenames.
 
   + Jump to *link destination* (move to next blank-line, then `bb`)
     and `gf`.
