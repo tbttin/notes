@@ -28,6 +28,8 @@ read, **optionally** convert to other formats.
 
 - [GNU `make` manual](makes/gnu-make-manual.md)
 
+- [Managing Projects with GNU Make](makes/managing-projects-with-gnu-make.md)
+
 # Package management on Arch Linux
 
 - [Arch Build System](package-managament-arch-linux/abs.md)
