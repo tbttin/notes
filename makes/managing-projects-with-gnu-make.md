@@ -1,11 +1,11 @@
 # Table of Content
 ## Dedication
 ## A Note Regarding Supplemental Files
-## Other resources from O’Reilly
+## Other resources from O'Reilly
 ## Foreword
 ## Preface
 ### The Road to the Third Edition
-### What’s New in This Edition
+### What's New in This Edition
 ### Conventions Used in This Book
 ### Using Code Examples
 ### Comments and Questions
@@ -107,7 +107,7 @@
         The Hard Way
     Read-Only Source
     Dependency Generation
-        Tromey’s Way
+        Tromey's Way
         makedepend Programs
     Supporting Multiple Binary Trees
     Partial Source Trees
@@ -167,7 +167,7 @@
 ### B. The Outer Limits
     Data Structures
     Arithmetic
-### C. GNU Free Documentation License—GNU Project—Free Software Foundation (FSF)
+### C. GNU Free Documentation License-GNU Project-Free Software Foundation (FSF)
     0. Preamble
     1. Applicability and Definitions
     2. Verbatim Copying
@@ -180,7 +180,7 @@
     9. Termination
     10. Future Revisions of this License
 ## D. About the Author
-## E. O’Reilly®: Managing Projects with GNU Make
+## E. O'Reilly: Managing Projects with GNU Make
 ## Index
 ## About the Author
 ## Colophon
@@ -222,18 +222,13 @@
           /usr/bin/size $^
           /usr/bin/touch $@
 
-  # Dependencies: prog -> size -> prog.o -> prog.c
+  # Dependencies:  prog -> size -> prog.o -> prog.c
+  # Execute order: prog.c -> prog.o -> size -> prog
   ```
 
   Note: `$^` expands to all prerequisites include the _size_ file **as**
   `$(CC)` source file (a empty file, that still is okay).
 
-- The goal is we do **not** want the empty target's dependants to be
-  remade when this empty target is updated.
-
-  `touch` command makes the file _size_ newer than its dependants
-  (_prog_), but still older than its prerequisite (_prog.o_).
-
-  If there is no `touch`, no file, _size_ always run, cause _prog_
-  always need to be get updated.
+- Without `touch`, _size_ always update, causing all size's dependants
+  need to be remade.
 
