@@ -1,7 +1,7 @@
 PARSER    := /usr/bin/pandoc
 PFLAGS    := \
              --columns=72 \
-	     --pdf-engine=pdfroff \
+	     --pdf-engine=pdfroff
              # --variable=colorlinks
              # --highlight-style=tango
              # --number-sections
@@ -13,20 +13,27 @@ MAKEFLAGS += \
              --no-builtin-variables \
              --warn-undefined-variables
 
-markdowns   := $(wildcard *.md */*.md)
-pdf_targets := $(markdowns:%.md=%.pdf)
-mkdir       := /usr/bin/mkdir --parents
-rm          := /usr/bin/rm --force --recursive --verbose
+out_dir      := output
+pdf_dir      := $(out_dir)/pdf
+markdowns    := $(wildcard *.md */*.md)
+pdfs         := $(addprefix $(pdf_dir)/, $(markdowns:%.md=%.pdf))
+pdf_sub_dirs := $(sort $(dir $(pdfs)))
+mkdir        := /usr/bin/mkdir --parents
+rm           := /usr/bin/rm --force --recursive --verbose
 
-all: $(pdf_targets)
+all: $(pdfs)
 
-%.pdf: %.md
+.SECONDEXPANSION:
+$(pdf_dir)/%.pdf: %.md | $$(@D)
 	$(PARSER) $(PFLAGS) --output $@ -- $<
+
+$(pdf_sub_dirs):
+	@$(mkdir) -- $@
 
 clean: clean-pdf
 
 clean-pdf:
-	@$(rm) -- $(pdf_targets)
+	@$(rm) -- $(pdfs)
 
 .PHONY: all clean-pdf clean
 
