@@ -2083,6 +2083,8 @@ XLIB Programming Manual, Rel. 5
 
   + The _depth_ of the windows it can be used with.
 
+    We should create a drawable frist then GC from that drawable.
+
 - _Table 5-1_ shows the value masks and the **default** values of `XGCValues`.
 
 ## Switching Between Graphics Context
@@ -2209,4 +2211,19 @@ XGCValues
 - We always **must** set foreground and background value when create a GC.
 
 - Table 5-3 shows the default values of the GC that we create.
+
+# Drawing Graphics and Text
+
+## Drawing
+
+### Scaling Graphics
+
+- The fact is that pixels are not always have the same size on screen.
+
+  `(DisplayHeight / DisplayHeightMM()) / (DisplayWidth / DisplayWidthMM())`
+
+- The routines that **fill** a rectangle draw an outline one pixel shorter
+  in height and width than the routines that just **draw** the rectangle??
+
+  Adjustment: add 1 to `x` and `y`, subtract 1 from `width` and `height`.
 
