@@ -68,6 +68,10 @@
 
 ## Add submodules
 
+- `cd` to project directory.
+
+- `git submodule add <url> <dir>`
+
 ## Remove submodules
 
 ```bash
@@ -98,4 +102,6 @@ git config --remove-section submodule.<path-to-submodule>
 
   A symbolic ref is a regular file that stores a string that begins with
   `ref: refs/`.
+
+- How to mange remote brach, add tracking branch??
 
