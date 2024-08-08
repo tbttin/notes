@@ -30,6 +30,8 @@ read, **optionally** convert to other formats.
 
 - [Managing Projects with GNU Make](makes/managing-projects-with-gnu-make.md)
 
+- [Makefile notes](makes/notes.md)
+
 # Package management on Arch Linux
 
 - [Arch Build System](package-managament-arch-linux/abs.md)
@@ -429,6 +431,10 @@ It varies depend on *Unix*-style and computer architecture.
 
 # C
 
+## ctags
+
+- Use `--kinds-c=+p` to include all function prototypes in header files.
+
 ## Compound literals
 
 ```c
@@ -536,6 +542,46 @@ Mode_switch [suck](https://unix.stackexchange.com/a/55154)
 
 [Keyboard input](https://wiki.archlinux.org/title/Keyboard_input)
 
+# Electricity
+
+- _Atom_:
+
+  + Inside: nucleus: proton, neutron
+
+  + Outside: electron
+
+- Conductors: in the valence shell, they have loosely bound electrons,
+  which flow to other atoms randomly.
+
+- _Voltage_ (or potential difference) is electrical **force** measured in volt.
+
+  Potential difference (between + and - terminal of a battery) means how
+  much work can potentially done by a circuit.
+
+  It forces the electrons to move in direction.
+
+  Volt = Joules / Coulomb
+
+  One volt, is the force required to drive one coulomb through a
+  resistor of one ohm in one second.
+
+  It is measured in **parallel** across two points in the circuit.
+
+- _Ampere_ (amp) is the measure of the rate of flow of charge flowing
+  through the conductor.
+
+  Ampere = Coulomb / Second
+
+  One coulomb (C) is a group of electrons (=~ 6.242*10^18 electrons) per second.
+
+  To measure the current we connect the ammeter **in series**, so that
+  the current can flow through it.
+
+  The conventional symbol of current is **I** (_intensité du courant_).
+
+- _Inverter_ is a device or a part of a circuit that change direct
+  current to alternative current.
+
 # Organic farming
 
 - [The One-Straw Revolution - An Introduction to Natural
@@ -586,15 +632,12 @@ Mode_switch [suck](https://unix.stackexchange.com/a/55154)
 
 - Read a section/chapter at once, think, take note from the memory.
 
-- Take really short notes with highlight, include links to read more.
+- Take really short notes, enought to explain the problem, with
+  highlight, include links to read more.
 
 - Later, highlight and **condense** them as much as possible.
 
-- How to mark what you already know or do not know??
-
-- Recall method?
-
-- Split some?
+  Use condensed note to recall (flashcard method?).
 
 ## Markdown and other formats
 
