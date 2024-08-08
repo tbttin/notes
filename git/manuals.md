@@ -142,6 +142,42 @@ https://git-scm.com/book
 [Git User's Manual]:
 https://git-scm.com/docs/user-manual
 
+## 82 Porcelain Commands
+
+### 44 Main Commands
+
+- add, commit, push, pull, ...
+
+### 11 Manipulators
+
+- config, reflog, replace, ...
+
+### 17 Interrogators
+
+- blame, fsck, rerere, ...
+
+### 10 Intereactors
+
+- send-email, p4, svn, ...
+
+## 63 Plumbing Commands
+
+### 19 Manipulators
+
+- apply, commit-tree, update-ref, ...
+
+### 21 Interrogators
+
+- cat-file, for-each-ref, ...
+
+### 5 Syncing
+
+- fetch-pack, send-pack, ...
+
+### 18 Internals
+
+- check-attr, sh-i18n, ...
+
 # `commit`
 
 - `-a` auto stage all modified and deleted files.
