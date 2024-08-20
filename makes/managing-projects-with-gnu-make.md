@@ -209,7 +209,7 @@
 - When a prerequisite of a form `-l<name>`, make will search for
   this library `lib<name>.so` then `lib<name>.a`.
 
-- This do not work with `--no-builtin-variables` flag. Why??
+  This do not work with `--no-builtin-variables` flag. Why??
 
 ## Rules
 
@@ -217,7 +217,7 @@
 
 - Pattern rules that replace suffix rules.
 
-- Implicit rules.
+- Implicit rules are either pattern rules or suffix rules in make's database.
 
 - Static pattern rules they only apply to a specific list of target files.
 
@@ -225,6 +225,8 @@
 
 - A rule can have **more** than one targets.
 
+- Every time `make` see a target file it adds (or **appends**) the
+  target and prerequisites to the dependency graph.
 
   ```makefile
   # Make sure lexer.c is created before vpath.c is compiled.
@@ -239,6 +241,15 @@
   ```
 
 ### Wildcard
+
+- A wildcard (of _globbing_) like this can be expanded to an empty list
+  if the it the expansion is perform on a clean directory.
+
+  ```makefile
+  *.o: constants.h
+
+  # " : constants.h" is not an error.
+  ```
 
 - Wildcard appear as in targets or in prerequisites are expanded by make
   **immediately** upon reading the `Makefile`.
@@ -258,7 +269,8 @@
           /usr/bin/size $^
           /usr/bin/touch $@
 
-  # Execute order (dependencies in reverse): prog.c -> prog.o -> size -> prog
+  # Execute order (dependencies in reverse):
+  prog.c -> prog.o -> size -> prog
   ```
 
   Note: `$^` expands to all prerequisites include the _size_ file **as**
@@ -275,7 +287,9 @@
 
 - `$+`: all prerequisites includes duplicates, useful as linker arguments.
 
-### VPATH variable and vpath directive
+### VPATH Variable and vpath Directive
+
+- We should avoid using them.
 
 - `VPATH`: a blanks or colons separated list of directories to search for
   targets and prerequisites.
@@ -285,8 +299,6 @@
   `vpath pattern` clear out the search that associated _pattern_.
 
   `vpath` clear all.
-
-- We should avoid using them.
 
 ### Pattern Rules
 
@@ -309,30 +321,34 @@
 
 ### Suffix Rules (Obsolete)
 
+- Disable built-in rules: `--no-builtin-rules` (or `-r`) or.
+
+  ```makefile
+  .SUFFIXES:
+  ```
+
 ### Build-in Implicit Rules
 
 ### Special Targets
 
-- `.PHONY`, `.INTERMEDIATE`, `.SECONDARY`, .etc
+- `.PHONY`, `.INTERMEDIATE`, `.SECONDARY`, `.DELETE_ON_ERROR` .etc
 
-### Using Libraries as Prerequisites
+### Double-colon Rules
 
-- With `::` each target will be handled **individually** (not grouped
-  together like normal `:` rule), it is updated or not depends on the
-  prerequisite.
+- With `::` each target will be handled **individually** (not grouped together
+  like normal `:` rule), it is updated or not depends on the prerequisite.
 
   ```makefile
-  file-list:: generate-list-script
+  file-list :: generate-list-script
           chmod +x $<
           generate-list-script $(files) > file-list
-  file-list:: $(files)
+  file-list :: $(files)
           generate-list-script $(files) > file-list
   ```
 
 ## Variables and Macros
 
-- The second language is **macro language** for performing textual
-  substitution.
+- The second language is **macro language** for performing textual substitution.
 
 - `Makefile` variable are macro variable, not "traditional" variable??
 
@@ -381,6 +397,7 @@
   $(UI_JAR): $(UI_CLASSES)
           $(create-jar)
   ```
+
 - `define` are recursive expand.
 
 ### When Variables Are Expanded
@@ -402,7 +419,6 @@
   ```makefile
   prog : CFLAGS = -g
   prog : prog.o foo.o bar.o
-
   ```
 
   will set CFLAGS to `-g` in the recipe for prog, but it will also set
@@ -442,7 +458,6 @@
   line script context:
 
   ```makefile
-
   libGui.a: $(gui_objects)
           $(AR) $(ARFLAGS) $@ $<
       ifdef RANLIB
@@ -463,4 +478,116 @@
 - In make 3.80, when a function invoke another function, it is possible
   that the caller function's parameter are also visible to the called
   function (fixed in 3.81).
+
+## Commands
+
+- Make will optimize shell command by omitting fork/exec algorithm.
+
+  If the shell command do not have wildcards or redirections `make` will
+  execute it directly.
+
+### Manage Programs and Files
+
+# Advanced and Specialized Topics
+
+## Portable Makefiles
+
+- Using traditional programming techniques: encapsulation and abstraction.
+
+  + By using variables and user defined functions we can encapsulate
+    applications and algorithms.
+
+  + By defining variables for command-line arguments and parameters, we
+    can abstract out elements that vary from platform to platform from
+    elements that are constant.
+
+### Portability Issues
+
+- _Program names_
+
+  + C or C++ compiler names (e.g., `cc` or `xlc`)
+
+  + GNU programs installed on non-GNU system with `g` prefix (e.g.,
+    `gawk`, `gmake`, .etc)
+
+- _Paths_
+
+  + On Solaris system the X directories are stored in `/usr/X`, other
+    systems the path is `/usr/X11R6`.
+
+  + `/bin`, `/usr/bin`, `/sbin`, `/usr/sbin`
+
+- _Command-line options_ are vary, particularly when an alternate
+  implementation is used.
+
+- _Shell features_: by default `make` use `/bin/sh`, but `sh` is vary
+  widely with pre-POSIX, POSIX, SYSTEM V.
+
+  [POSFIX shell's
+  specification](http://www.opengroup.org/onlinepubs/007904975/utilities/xcu_chap02.html)
+
+- _Program behavior_: vendors may fix bugs or add features.
+
+- _Operating system_: Windows versus Unix or Linux versus VMS.
+
+## Improving the Performance of make
+
+### Simple versus Recursive Variable
+
+- Using shell command in recusive variable is a performance-related issue.
+
+  ```makefile
+  DATE = $(shell date +%F)
+  ```
+
+- Set the `SHELL` variable (in Makefile) to `/bin/sh -x` to show all
+  shell executed commands.
+
+### Disalbe @
+
+- Do put `@` sign into a variable:
+
+  ```makefile
+  # When necessary just use "make VERBOSE=1"
+  ifndef VERBOSE
+    QUITE := @
+  endif
+
+  target:
+        $(QUITE) echo Building target...
+  ```
+
+### Lazy Initialization
+
+- `make` evaluates all shell functions on simple variable on read.
+
+  Turn simple variable into recursive one.
+
+  ```makefile
+  # $(call lazy-init,variable-name,value)
+  define lazy-init
+    $1 = $$(redefine-$1) $$($1)
+    redefine-$1 = $$(eval $1 := $2)
+  endef
+  # PACKAGE_DIRS - a lazy list of directories
+  $(eval                           \
+    $(call lazy-init,PACKAGE_DIRS, \
+      $$(call find-compilation-dirs,$(SOURCE_DIRS))))
+  ```
+
+### Debugging Makefile
+
+- `--debug` option: basic, verbose, implicit, jobs, all.
+
+- Print variables:
+
+  ```shell
+  make debug PATH SHELL
+  ```
+
+  ```makefile
+  debug:
+          $(for v,$(V) $(MAKECMDGOALS), \
+            $(if $(filter debug,$v),,$(warning $v = $($v))))
+  ```
 
