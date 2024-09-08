@@ -2214,7 +2214,34 @@ XGCValues
 
 # Drawing Graphics and Text
 
+- The default foreground and background value in a GC may work on some
+  server, they are hard coded (0 and 1). Should not rely on them.
+
 ## Drawing
+
+- `XDrawSegments()`, `XSegment`.
+
+- `XDrawRectangle()`, the actual width and height of rectangle is one
+  pixel **larger** than the dimension specified.
+
+- `XDrawArc()`: the `angle`s are signed integer in sixty-fourths of a
+  degree (from **0** to **64** * 360 to complete a circle), positive
+  number is counterclockwise relative to the three-o'clock position.
+
+- Xlib does not provide routines for drawing Bezier or cubic spline
+  curves.
+
+### The Request Size Limit
+
+-  In Release 5 and later, it affects only `XDrawArcs()`, `XDrawLines()`,
+   `XDrawText()`, and `XDrawText16()`, because the other calls are divided
+   into multiple requests.
+
+- `XMaxRequestSize()` and subtract 3, and this is the maximum number of
+  points you can draw in a single `XDrawPoints()` request.
+
+  You can draw one−half this many lines, segments, or rectangles, and
+  one−third this many arcs.
 
 ### Scaling Graphics
 
@@ -2222,8 +2249,31 @@ XGCValues
 
   `(DisplayHeight / DisplayHeightMM()) / (DisplayWidth / DisplayWidthMM())`
 
-- The routines that **fill** a rectangle draw an outline one pixel shorter
-  in height and width than the routines that just **draw** the rectangle??
+### Filling
+
+- The routines that fill a rectangle draw an outline one pixel **shorter**
+  in height and width than the routines that just draw the rectangle.
 
   Adjustment: add 1 to `x` and `y`, subtract 1 from `width` and `height`.
+  See Figure 6-2.
+
+### Creating Bitmaps, Pixmaps, Tiles, Stipples
+
+- The data used to create a pixmap for any purpose can be `#include`ed
+  in the program at compile time or read in at run time.
+
+  `XWriteBitmapFile()`
+
+  `XCreatePixmap()` creates single-plane **Pixmap**, `XReadBitmapFile()`
+  to fill the pixmap with data from a file.
+
+  `XCopyPlane()`
+
+### Copying and Creating Areas
+
+- `XClearArea()` is like `XClearWindow()` but act on particular area of
+  the window specified by `x`, `y`, `height` and `widh`.
+
+  If the `height` and `width` argument is 0, then some special rules
+  take effect to clear an area to the right or bottom of a window.
 
