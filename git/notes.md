@@ -103,5 +103,9 @@ git config --remove-section submodule.<path-to-submodule>
   A symbolic ref is a regular file that stores a string that begins with
   `ref: refs/`.
 
-- How to mange remote brach, add tracking branch??
+- How to mange remotes, add tracking branches??
+
+  + `origin` is an **alias** to a remote repository.
+
+  + `git push <branch> <remote>/<branch>`
 
