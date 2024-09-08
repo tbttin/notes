@@ -431,16 +431,47 @@ It varies depend on *Unix*-style and computer architecture.
 
 # C
 
+## Development Notes
+
+### Xpaint
+
+#### Circle Drawing and Mathematics
+
+- Divide a circle in to sectors.
+
+- Whether a point is inside a sector or not.
+
+  As less calculation as possible.
+
+#### Fill
+
+- [Flood fill](https://en.wikipedia.org/wiki/Flood_fill) algorithm, see
+  [even-odd rule](https://en.wikipedia.org/wiki/Even%E2%80%93odd_rule)
+  and [non-zero rule](https://en.wikipedia.org/wiki/Nonzero-rule)
+
+## Threads
+
+- POSIX Thread, `pthread`
+
+- `pthread_create()`, `arg` can be use as return values holder.
+
+- `pthread_self()`, `pthread_equal()`
+
+- `pthread_join()`: call in main thread, waits for thread ending.
+
+- `pthread_cancel()` by some other thread.
+
+- `pthread_exit()` self exit, return value.
+
+- Thread synchronization: mutex lock
+
+  + `pthread_mutex_init()`, `pthread_mutex_lock()`
+
+  + `pthread_mutex_unlock()`, `pthread_mutex_destroy()`
+
 ## ctags
 
 - Use `--kinds-c=+p` to include all function prototypes in header files.
-
-## Compound literals
-
-```c
-char* p = (char[]){"this is a string"};
-p[0] = 'c'; /* ok */
-```
 
 ## `switch` statement
 
@@ -462,7 +493,22 @@ From [cppreference](https://en.cppreference.com/w/c/language/switch).
 If declare variables in `case` statments, use `{}` to create a scope
 (auto storage duration).
 
-## Memory management
+## Memory Management
+
+### Memory Layout??
+
+### Data Segment
+
+- **Global** and **static** variables are stored in _data segment_.
+
+  They are shared by all threads.
+
+#### Compound Literals
+
+```c
+char* p = (char[]){"this is a string"};
+p[0] = 'c'; /* ok */
+```
 
 ### Stack memory function argument
 
