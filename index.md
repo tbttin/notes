@@ -435,6 +435,27 @@ It varies depend on *Unix*-style and computer architecture.
 
 ### Xpaint
 
+#### TODOs
+
+- Xrender
+
+- Atom, set/get properties
+
+- Visual, corlor
+
+- Input Methods: [Arch
+  Wiki](https://wiki.archlinux.org/title/Input_method),
+  [XIM](https://tedyin.com/posts/a-brief-intro-to-linux-input-method-framework/)
+
+- Xlib double buffer extension.
+
+- ICCCM
+
+  Window destroyed by WM error,
+  [sttackoverflow](https://stackoverflow.com/a/22615949/6818260)
+
+- Font
+
 #### Circle Drawing and Mathematics
 
 - Divide a circle in to sectors.
@@ -530,6 +551,26 @@ p[0] = 'c'; /* ok */
   Meta-programing](https://youtu.be/G6xxFGxIKAA?si=II_npvNSoHVGhAQq&t=3665)
 
   Someone says the default stack size in linux is 8M.
+
+# Database
+
+- PK or **Id** and **index** (for speed) are different structures.
+
+  Commonly key and index are operate on the same field.
+
+- Database **normal forms**:
+
+  + **1NF**: no repeating groups.
+
+  + **2NF**: data dependent on key.
+
+  + **3NF**: no redundant data.
+
+  There maybe 5 or 7 or 9 normal forms.
+
+- **Bridge table**, name is combine of two table names.
+
+  Many to many relation.
 
 # X Window System
 
