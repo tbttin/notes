@@ -1596,7 +1596,7 @@ XLIB Programming Manual, Rel. 5
   display hardware in determining the way pixel values are translated
   into visible colors within a particular window.
 
-- `XVisualInfo`
+- `XVisualInfo()`
 
 ### Special Characteristics of the Root Window
 
