@@ -268,6 +268,8 @@
 
 # Windowing
 
+- Preview tags: `:ptag`, or `CTRL-W_}`, `CTRL-W_}` to close.
+
 - Splitting: `CTRL-W_v` or `CTRL-W_s`.
 
 - Vertical and horizontal switch (if there are only 2 windows,
