@@ -554,9 +554,53 @@ p[0] = 'c'; /* ok */
 
 # Database
 
+- Functions: `DATE_FORMAT()`
+
+  + Date and time
+
+    Dtate time units, composite ones.
+
+- Data types.
+
+- Statements.
+
+  + CHANGE: everything must be stated, even items that are not to be changed.
+
+    ALTER likes CHANGE, but can not rename a column.
+
+    They need a coma separator.
+
+    **Careful** when changing table datatype (clobbered).
+
+    Change primary key column name: drop PRIMARY KEY first.
+
+  + INSERT will block the inserting tables.
+
+    LOW_PRIORITY waits until no clients are reading the table.
+
+    DELAYED just insert and forget, without result.
+
+  + Instead of INSERT IGNORE, we can use REPLACE, replace other fields.
+
 - PK or **Id** and **index** (for speed) are different structures.
 
   Commonly key and index are operate on the same field.
+
+- Indexes:
+
+  + Primary keys (unique and not NULL), one per table.
+
+  + Unique indexes (unique and can be NULL).
+
+    NULL equals to nothing -> _virtual columns_ in MariaDB.
+
+  + Plain indexes (not necessarily unique).
+
+  + Full-text indexes (for **full-text searching**).
+
+  EXPLAIN statement on queries to see indexing.
+
+  SHOW INDEX, SHOW CREATE INDEX
 
 - Database **normal forms**:
 
@@ -571,6 +615,12 @@ p[0] = 'c'; /* ok */
 - **Bridge table**, name is combine of two table names.
 
   Many to many relation.
+
+- Reserved words are case-insensitive (conventional uppercase), databases
+  and names **are** on Linux (because directories and files are),
+  columns are not.
+
+  We  use lowercase for structural names (table names).
 
 # X Window System
 
