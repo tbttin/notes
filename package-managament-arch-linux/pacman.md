@@ -30,11 +30,15 @@
   pacman --files --refresh <filename>
   ```
 
-- List *modified* configuration files:
+- List *modified/changed* configuration files:
 
   ```bash
   pacman --query --info --info | grep ^MODIFIED | cut --fields=2
   ```
+
+  + `/etc/pacman.conf`: disable *pacman-mirrorlist* update.
+
+  + `/etc/bluetooth/main.conf`: enable auto start.
 
 - Package dependencies tree `pactree(8)`.
 
