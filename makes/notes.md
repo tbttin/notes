@@ -26,3 +26,8 @@ make -k > build.log 2>&1
   [John Graham-Cumming
   article](https://www.cmcrossroads.com/article/trouble-wildcard)
 
+# Makefile Implicit Variables
+
+- `LDFLAGS` to specify places for `ld` linker to search libs (`-lm`).
+- `LDLIBS` to sperify the libs like `-lm`
+- `CPPFLAGS` is for C Pre Processor (`-Iinclude`).
