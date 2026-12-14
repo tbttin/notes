@@ -262,9 +262,23 @@
   + `[count]g;` and `[count]g,` jump backward/forward in the changelist.
 
   + `gi`: enter insert mode in last insert location, jump around and
-    "gi`-boom"!
+    "`gi`-boom"!
 
-- `]s`: jump to next misspelled word.
+- Spelling: `]s` to jump to next misspelled word.
+
+- Diff-mode: `]c` to jump to next change in `diff-mode`
+
+### Function definition and variable declaration
+
+- Variables: `gd`, `gD` jump to local and global declaration respectively.
+
+- `[_CTRL-I` jump to first occurent of indentifier in current and included files.
+
+- `[_CTRL-D` jump to first **#define macro** in current and included files.
+
+- `[d`, `[D`
+
+- `[i`, `[I`
 
 # Windowing
 
